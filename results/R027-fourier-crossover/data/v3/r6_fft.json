@@ -1,0 +1,75 @@
+{
+ "cost_model": "complex words crossing one processor bisection (16 bytes each at complex128)",
+ "runs": [
+  {
+   "ns": [
+    64
+   ],
+   "ps": [
+    4
+   ],
+   "N": 64,
+   "rel_err_vs_numpy": 3.117763035339148e-16,
+   "words_A_to_B": 16,
+   "words_B_to_A": 16,
+   "rank_F_outB_inA": 16,
+   "frobenius_bound_|A||B|/N": 16.0,
+   "baseline_meets_lower_bound": true
+  },
+  {
+   "ns": [
+    16,
+    16
+   ],
+   "ps": [
+    4,
+    2
+   ],
+   "N": 256,
+   "rel_err_vs_numpy": 2.3964179902441464e-16,
+   "words_A_to_B": 64,
+   "words_B_to_A": 64,
+   "rank_F_outB_inA": 64,
+   "frobenius_bound_|A||B|/N": 64.0,
+   "baseline_meets_lower_bound": true
+  },
+  {
+   "ns": [
+    4,
+    4,
+    4
+   ],
+   "ps": [
+    2,
+    2,
+    1
+   ],
+   "N": 64,
+   "rel_err_vs_numpy": 1.2300458565515834e-16,
+   "words_A_to_B": 16,
+   "words_B_to_A": 16,
+   "rank_F_outB_inA": 16,
+   "frobenius_bound_|A||B|/N": 16.0,
+   "baseline_meets_lower_bound": true
+  },
+  {
+   "ns": [
+    8,
+    8,
+    8
+   ],
+   "ps": [
+    2,
+    2,
+    2
+   ],
+   "N": 512,
+   "rel_err_vs_numpy": 4.298514592271407e-16,
+   "words_A_to_B": 128,
+   "words_B_to_A": 128,
+   "rank_F_outB_inA": 128,
+   "frobenius_bound_|A||B|/N": 128.0,
+   "baseline_meets_lower_bound": true
+  }
+ ]
+}

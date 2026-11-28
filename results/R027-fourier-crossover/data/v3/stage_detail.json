@@ -1,0 +1,273 @@
+{
+ "circuits_checked": {
+  "2": {
+   "0": {
+    "b1": 96,
+    "projector": 72,
+    "projector_shifted": 56,
+    "cse": 88,
+    "naive_terms_minus_one": 112
+   },
+   "1": {
+    "b1": 96,
+    "projector": 56,
+    "projector_shifted": 56,
+    "cse": 72,
+    "naive_terms_minus_one": 96
+   },
+   "2": {
+    "b1": 96,
+    "projector": 72,
+    "projector_shifted": 56,
+    "cse": 88,
+    "naive_terms_minus_one": 112
+   },
+   "generic": {
+    "cse": 96
+   }
+  },
+  "3": {
+   "0": {
+    "b1": 576,
+    "projector": 400,
+    "projector_shifted": 336,
+    "cse": 512,
+    "naive_terms_minus_one": 640
+   },
+   "1": {
+    "b1": 576,
+    "projector": 400,
+    "projector_shifted": 336,
+    "cse": 400,
+    "naive_terms_minus_one": 640
+   },
+   "2": {
+    "b1": 576,
+    "projector": 400,
+    "projector_shifted": 336,
+    "cse": 400,
+    "naive_terms_minus_one": 640
+   },
+   "3": {
+    "b1": 576,
+    "projector": 400,
+    "projector_shifted": 336,
+    "cse": 512,
+    "naive_terms_minus_one": 640
+   },
+   "generic": {
+    "cse": 544
+   }
+  },
+  "4": {
+   "0": {
+    "b1": 3072,
+    "projector": 2048,
+    "projector_shifted": 1792,
+    "cse": 2560,
+    "naive_terms_minus_one": 3328
+   },
+   "1": {
+    "b1": 3072,
+    "projector": 2048,
+    "projector_shifted": 1792,
+    "cse": 2560,
+    "naive_terms_minus_one": 3328
+   },
+   "2": {
+    "b1": 3072,
+    "projector": 1792,
+    "projector_shifted": 1792,
+    "cse": 2304,
+    "naive_terms_minus_one": 3072
+   },
+   "3": {
+    "b1": 3072,
+    "projector": 2048,
+    "projector_shifted": 1792,
+    "cse": 2560,
+    "naive_terms_minus_one": 3328
+   },
+   "4": {
+    "b1": 3072,
+    "projector": 2048,
+    "projector_shifted": 1792,
+    "cse": 2560,
+    "naive_terms_minus_one": 3328
+   },
+   "generic": {
+    "cse": 2816
+   }
+  }
+ },
+ "budget_comparison": {
+  "butterfly rho=2 k=16": {
+   "beta": 2.0,
+   "best": 14.0,
+   "under_budget": false,
+   "best_over_beta": 7.0
+  },
+  "butterfly rho=2 k=20": {
+   "beta": 2.0,
+   "best": 17.5,
+   "under_budget": false,
+   "best_over_beta": 8.75
+  },
+  "butterfly rho=2 k=24": {
+   "beta": 2.0,
+   "best": 21.0,
+   "under_budget": false,
+   "best_over_beta": 10.5
+  },
+  "butterfly rho=2 k=28": {
+   "beta": 2.0,
+   "best": 24.5,
+   "under_budget": false,
+   "best_over_beta": 12.25
+  },
+  "butterfly rho=2 k=32": {
+   "beta": 2.0,
+   "best": 28.0,
+   "under_budget": false,
+   "best_over_beta": 14.0
+  },
+  "butterfly rho=2 k=36": {
+   "beta": 2.0,
+   "best": 31.5,
+   "under_budget": false,
+   "best_over_beta": 15.75
+  },
+  "butterfly rho=2 k=40": {
+   "beta": 2.0861053466796875,
+   "best": 35.0,
+   "under_budget": false,
+   "best_over_beta": 16.77767618768972
+  },
+  "butterfly rho=3 k=16": {
+   "beta": 2.0,
+   "best": 14.0,
+   "under_budget": false,
+   "best_over_beta": 7.0
+  },
+  "butterfly rho=3 k=20": {
+   "beta": 2.0,
+   "best": 17.5,
+   "under_budget": false,
+   "best_over_beta": 8.75
+  },
+  "butterfly rho=3 k=24": {
+   "beta": 2.0,
+   "best": 21.0,
+   "under_budget": false,
+   "best_over_beta": 10.5
+  },
+  "butterfly rho=3 k=28": {
+   "beta": 2.0,
+   "best": 24.5,
+   "under_budget": false,
+   "best_over_beta": 12.25
+  },
+  "butterfly rho=3 k=32": {
+   "beta": 2.0,
+   "best": 28.0,
+   "under_budget": false,
+   "best_over_beta": 14.0
+  },
+  "butterfly rho=3 k=36": {
+   "beta": 2.0,
+   "best": 31.5,
+   "under_budget": false,
+   "best_over_beta": 15.75
+  },
+  "butterfly rho=3 k=40": {
+   "beta": 2.0,
+   "best": 35.0,
+   "under_budget": false,
+   "best_over_beta": 17.5
+  },
+  "sussman rho=2 k=16": {
+   "beta": 1.53125,
+   "best": 14.0,
+   "under_budget": false,
+   "best_over_beta": 9.142857142857142
+  },
+  "sussman rho=2 k=20": {
+   "beta": 1.525,
+   "best": 17.5,
+   "under_budget": false,
+   "best_over_beta": 11.475409836065573
+  },
+  "sussman rho=2 k=24": {
+   "beta": 1.5208333333333333,
+   "best": 21.0,
+   "under_budget": false,
+   "best_over_beta": 13.808219178082192
+  },
+  "sussman rho=2 k=28": {
+   "beta": 1.5178571428571428,
+   "best": 24.5,
+   "under_budget": false,
+   "best_over_beta": 16.141176470588235
+  },
+  "sussman rho=2 k=32": {
+   "beta": 1.515625,
+   "best": 28.0,
+   "under_budget": false,
+   "best_over_beta": 18.47422680412371
+  },
+  "sussman rho=2 k=36": {
+   "beta": 1.5138888888888888,
+   "best": 31.5,
+   "under_budget": false,
+   "best_over_beta": 20.807339449541285
+  },
+  "sussman rho=2 k=40": {
+   "beta": 1.5125,
+   "best": 35.0,
+   "under_budget": false,
+   "best_over_beta": 23.140495867768596
+  },
+  "sussman rho=3 k=16": {
+   "beta": 1.53125,
+   "best": 14.0,
+   "under_budget": false,
+   "best_over_beta": 9.142857142857142
+  },
+  "sussman rho=3 k=20": {
+   "beta": 1.525,
+   "best": 17.5,
+   "under_budget": false,
+   "best_over_beta": 11.475409836065573
+  },
+  "sussman rho=3 k=24": {
+   "beta": 1.5208333333333333,
+   "best": 21.0,
+   "under_budget": false,
+   "best_over_beta": 13.808219178082192
+  },
+  "sussman rho=3 k=28": {
+   "beta": 1.5178571428571428,
+   "best": 24.5,
+   "under_budget": false,
+   "best_over_beta": 16.141176470588235
+  },
+  "sussman rho=3 k=32": {
+   "beta": 1.515625,
+   "best": 28.0,
+   "under_budget": false,
+   "best_over_beta": 18.47422680412371
+  },
+  "sussman rho=3 k=36": {
+   "beta": 1.5138888888888888,
+   "best": 31.5,
+   "under_budget": false,
+   "best_over_beta": 20.807339449541285
+  },
+  "sussman rho=3 k=40": {
+   "beta": 1.5125,
+   "best": 35.0,
+   "under_budget": false,
+   "best_over_beta": 23.140495867768596
+  }
+ }
+}

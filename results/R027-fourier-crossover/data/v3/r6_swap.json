@@ -1,0 +1,225 @@
+{
+ "cost_model": "passes over the data in the Aggarwal-Vitter model (one pass = N/B block reads and N/B block writes); a pencil stage needs every entry of the array, so it costs >= 1 pass",
+ "exact_check_F3_m2_mismatched_shifts": 0,
+ "exact_check_F5_m3_mismatched_shifts": 0,
+ "control_F5_m3_window_0_2_mismatched_shifts_of_8": 8,
+ "S_min": {
+  "2": {
+   "full_window_stages": 2,
+   "repair_min_stages": null,
+   "S_min": 2
+  },
+  "3": {
+   "full_window_stages": 3,
+   "repair_min_stages": null,
+   "S_min": 3
+  },
+  "4": {
+   "full_window_stages": 4,
+   "repair_min_stages": null,
+   "S_min": 4
+  },
+  "5": {
+   "full_window_stages": 5,
+   "repair_min_stages": null,
+   "S_min": 5
+  },
+  "6": {
+   "full_window_stages": 6,
+   "repair_min_stages": null,
+   "S_min": 6
+  },
+  "7": {
+   "full_window_stages": 7,
+   "repair_min_stages": null,
+   "S_min": 7
+  },
+  "8": {
+   "full_window_stages": 8,
+   "repair_min_stages": null,
+   "S_min": 8
+  },
+  "9": {
+   "full_window_stages": 9,
+   "repair_min_stages": null,
+   "S_min": 9
+  },
+  "10": {
+   "full_window_stages": 10,
+   "repair_min_stages": null,
+   "S_min": 10
+  },
+  "11": {
+   "full_window_stages": 11,
+   "repair_min_stages": null,
+   "S_min": 11
+  },
+  "12": {
+   "full_window_stages": 12,
+   "repair_min_stages": 22,
+   "S_min": 12
+  },
+  "13": {
+   "full_window_stages": 13,
+   "repair_min_stages": 24,
+   "S_min": 13
+  },
+  "14": {
+   "full_window_stages": 14,
+   "repair_min_stages": 24,
+   "S_min": 14
+  },
+  "15": {
+   "full_window_stages": 15,
+   "repair_min_stages": 26,
+   "S_min": 15
+  },
+  "16": {
+   "full_window_stages": 16,
+   "repair_min_stages": 28,
+   "S_min": 16
+  },
+  "17": {
+   "full_window_stages": 17,
+   "repair_min_stages": 30,
+   "S_min": 17
+  },
+  "18": {
+   "full_window_stages": 18,
+   "repair_min_stages": 30,
+   "S_min": 18
+  },
+  "19": {
+   "full_window_stages": 19,
+   "repair_min_stages": 32,
+   "S_min": 19
+  },
+  "20": {
+   "full_window_stages": 20,
+   "repair_min_stages": 32,
+   "S_min": 20
+  }
+ },
+ "em_tile_transpose_64x64_B8_M72": {
+  "correct": true,
+  "block_reads": 512,
+  "block_writes": 512,
+  "passes": 1.0
+ },
+ "rows": [
+  {
+   "m": 2,
+   "construction_min_passes": 2,
+   "baseline_passes_tall_cache_max": 2,
+   "construction_fewer": false
+  },
+  {
+   "m": 3,
+   "construction_min_passes": 3,
+   "baseline_passes_tall_cache_max": 2,
+   "construction_fewer": false
+  },
+  {
+   "m": 4,
+   "construction_min_passes": 4,
+   "baseline_passes_tall_cache_max": 2,
+   "construction_fewer": false
+  },
+  {
+   "m": 5,
+   "construction_min_passes": 5,
+   "baseline_passes_tall_cache_max": 2,
+   "construction_fewer": false
+  },
+  {
+   "m": 6,
+   "construction_min_passes": 6,
+   "baseline_passes_tall_cache_max": 2,
+   "construction_fewer": false
+  },
+  {
+   "m": 7,
+   "construction_min_passes": 7,
+   "baseline_passes_tall_cache_max": 2,
+   "construction_fewer": false
+  },
+  {
+   "m": 8,
+   "construction_min_passes": 8,
+   "baseline_passes_tall_cache_max": 2,
+   "construction_fewer": false
+  },
+  {
+   "m": 9,
+   "construction_min_passes": 9,
+   "baseline_passes_tall_cache_max": 2,
+   "construction_fewer": false
+  },
+  {
+   "m": 10,
+   "construction_min_passes": 10,
+   "baseline_passes_tall_cache_max": 2,
+   "construction_fewer": false
+  },
+  {
+   "m": 11,
+   "construction_min_passes": 11,
+   "baseline_passes_tall_cache_max": 2,
+   "construction_fewer": false
+  },
+  {
+   "m": 12,
+   "construction_min_passes": 12,
+   "baseline_passes_tall_cache_max": 2,
+   "construction_fewer": false
+  },
+  {
+   "m": 13,
+   "construction_min_passes": 13,
+   "baseline_passes_tall_cache_max": 2,
+   "construction_fewer": false
+  },
+  {
+   "m": 14,
+   "construction_min_passes": 14,
+   "baseline_passes_tall_cache_max": 2,
+   "construction_fewer": false
+  },
+  {
+   "m": 15,
+   "construction_min_passes": 15,
+   "baseline_passes_tall_cache_max": 2,
+   "construction_fewer": false
+  },
+  {
+   "m": 16,
+   "construction_min_passes": 16,
+   "baseline_passes_tall_cache_max": 2,
+   "construction_fewer": false
+  },
+  {
+   "m": 17,
+   "construction_min_passes": 17,
+   "baseline_passes_tall_cache_max": 2,
+   "construction_fewer": false
+  },
+  {
+   "m": 18,
+   "construction_min_passes": 18,
+   "baseline_passes_tall_cache_max": 2,
+   "construction_fewer": false
+  },
+  {
+   "m": 19,
+   "construction_min_passes": 19,
+   "baseline_passes_tall_cache_max": 2,
+   "construction_fewer": false
+  },
+  {
+   "m": 20,
+   "construction_min_passes": 20,
+   "baseline_passes_tall_cache_max": 2,
+   "construction_fewer": false
+  }
+ ]
+}

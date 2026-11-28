@@ -1,0 +1,276 @@
+{
+ "model": "R5: NTTs over Goldilocks and BabyBear. Executed counted transforms and counts per size.\n\nCost unit: multiplications of a variable by a field scalar that is not +-2^s (a shift; for Goldilocks\n2^s with s a multiple of 3 covers the 64th roots, but every power of two is a shift and is listed as one).\nMultiplications of two variables are also counted as multiplications.  Additions/subtractions and\nshifts are listed separately.  Run: python3 -I ntt.py  (writes ntt.json).",
+ "checks": {
+  "goldilocks": {
+   "ord_of_2": 192,
+   "two_power_part_of_ord2": 64,
+   "plonky3_radix2_4096": {
+    "mul": 20481,
+    "add": 49152,
+    "shift": 0,
+    "formula_mul": 20481,
+    "formula_PREREG": 24576
+   },
+   "radix2_shiftaware_4096": {
+    "mul": 10272,
+    "add": 49152,
+    "shift": 10209
+   },
+   "radix64_4096": {
+    "mul": 3840,
+    "add": 49152,
+    "shift": 16641,
+    "ingonyama_formula": 8064
+   },
+   "newton_part3_1024_exact": {
+    "mul": 23673,
+    "add": 90112,
+    "shift": 20360,
+    "diag_nontrivial": 3067,
+    "mul_per_entry": 23.1181640625,
+    "baseline_radix2_mul_per_entry": 1.53125
+   }
+  },
+  "babybear": {
+   "ord_of_2": 1006632960,
+   "two_power_part_of_ord2": 67108864,
+   "plonky3_radix2_4096": {
+    "mul": 20481,
+    "add": 49152,
+    "shift": 0,
+    "formula_mul": 20481,
+    "formula_PREREG": 24576
+   },
+   "radix2_shiftaware_4096": {
+    "mul": 20481,
+    "add": 49152,
+    "shift": 0
+   },
+   "radix64_4096": {
+    "mul": 20481,
+    "add": 49152,
+    "shift": 0,
+    "ingonyama_formula": 8064
+   },
+   "newton_part3_1024_exact": {
+    "mul": 44029,
+    "add": 90112,
+    "shift": 4,
+    "diag_nontrivial": 3067,
+    "mul_per_entry": 42.9970703125,
+    "baseline_radix2_mul_per_entry": 4.0009765625
+   }
+  }
+ },
+ "per_entry_mults_by_log2N": {
+  "20": {
+   "N": 1048576,
+   "goldilocks": {
+    "radix2_PREREG": 10.0,
+    "plonky3_radix2_dit": 9.000001,
+    "radix64_ingonyama": 3.2812,
+    "radix64_executed_structure_upper": 3.0,
+    "construction_part3_lower_bound": 19,
+    "construction_best_hybrid": 3.0,
+    "adds_radix2": 20
+   },
+   "babybear": {
+    "in_base_field": true,
+    "radix2_PREREG": 10.0,
+    "plonky3_radix2_dit": 9.000001,
+    "construction_part3_lower_bound": 19
+   },
+   "construction_fewer_than_best_baseline": false
+  },
+  "21": {
+   "N": 2097152,
+   "goldilocks": {
+    "radix2_PREREG": 10.5,
+    "plonky3_radix2_dit": 9.5,
+    "radix64_ingonyama": 3.4453,
+    "radix64_executed_structure_upper": 3.0,
+    "construction_part3_lower_bound": 19,
+    "construction_best_hybrid": 3.0,
+    "adds_radix2": 21
+   },
+   "babybear": {
+    "in_base_field": true,
+    "radix2_PREREG": 10.5,
+    "plonky3_radix2_dit": 9.5,
+    "construction_part3_lower_bound": 19
+   },
+   "construction_fewer_than_best_baseline": false
+  },
+  "22": {
+   "N": 4194304,
+   "goldilocks": {
+    "radix2_PREREG": 11.0,
+    "plonky3_radix2_dit": 10.0,
+    "radix64_ingonyama": 3.6094,
+    "radix64_executed_structure_upper": 3.0,
+    "construction_part3_lower_bound": 19,
+    "construction_best_hybrid": 3.0,
+    "adds_radix2": 22
+   },
+   "babybear": {
+    "in_base_field": true,
+    "radix2_PREREG": 11.0,
+    "plonky3_radix2_dit": 10.0,
+    "construction_part3_lower_bound": 19
+   },
+   "construction_fewer_than_best_baseline": false
+  },
+  "23": {
+   "N": 8388608,
+   "goldilocks": {
+    "radix2_PREREG": 11.5,
+    "plonky3_radix2_dit": 10.5,
+    "radix64_ingonyama": 3.7734,
+    "radix64_executed_structure_upper": 3.0,
+    "construction_part3_lower_bound": 19,
+    "construction_best_hybrid": 3.0,
+    "adds_radix2": 23
+   },
+   "babybear": {
+    "in_base_field": true,
+    "radix2_PREREG": 11.5,
+    "plonky3_radix2_dit": 10.5,
+    "construction_part3_lower_bound": 19
+   },
+   "construction_fewer_than_best_baseline": false
+  },
+  "24": {
+   "N": 16777216,
+   "goldilocks": {
+    "radix2_PREREG": 12.0,
+    "plonky3_radix2_dit": 11.0,
+    "radix64_ingonyama": 3.9375,
+    "radix64_executed_structure_upper": 3.0,
+    "construction_part3_lower_bound": 19,
+    "construction_best_hybrid": 3.0,
+    "adds_radix2": 24
+   },
+   "babybear": {
+    "in_base_field": true,
+    "radix2_PREREG": 12.0,
+    "plonky3_radix2_dit": 11.0,
+    "construction_part3_lower_bound": 19
+   },
+   "construction_fewer_than_best_baseline": false
+  },
+  "25": {
+   "N": 33554432,
+   "goldilocks": {
+    "radix2_PREREG": 12.5,
+    "plonky3_radix2_dit": 11.5,
+    "radix64_ingonyama": 4.1016,
+    "radix64_executed_structure_upper": 4.0,
+    "construction_part3_lower_bound": 19,
+    "construction_best_hybrid": 4.0,
+    "adds_radix2": 25
+   },
+   "babybear": {
+    "in_base_field": true,
+    "radix2_PREREG": 12.5,
+    "plonky3_radix2_dit": 11.5,
+    "construction_part3_lower_bound": 19
+   },
+   "construction_fewer_than_best_baseline": false
+  },
+  "26": {
+   "N": 67108864,
+   "goldilocks": {
+    "radix2_PREREG": 13.0,
+    "plonky3_radix2_dit": 12.0,
+    "radix64_ingonyama": 4.2656,
+    "radix64_executed_structure_upper": 4.0,
+    "construction_part3_lower_bound": 19,
+    "construction_best_hybrid": 4.0,
+    "adds_radix2": 26
+   },
+   "babybear": {
+    "in_base_field": true,
+    "radix2_PREREG": 13.0,
+    "plonky3_radix2_dit": 12.0,
+    "construction_part3_lower_bound": 19
+   },
+   "construction_fewer_than_best_baseline": false
+  },
+  "27": {
+   "N": 134217728,
+   "goldilocks": {
+    "radix2_PREREG": 13.5,
+    "plonky3_radix2_dit": 12.5,
+    "radix64_ingonyama": 4.4297,
+    "radix64_executed_structure_upper": 4.0,
+    "construction_part3_lower_bound": 19,
+    "construction_best_hybrid": 4.0,
+    "adds_radix2": 27
+   },
+   "babybear": {
+    "in_base_field": true,
+    "radix2_PREREG": 13.5,
+    "plonky3_radix2_dit": 12.5,
+    "construction_part3_lower_bound": 19
+   },
+   "construction_fewer_than_best_baseline": false
+  },
+  "28": {
+   "N": 268435456,
+   "goldilocks": {
+    "radix2_PREREG": 14.0,
+    "plonky3_radix2_dit": 13.0,
+    "radix64_ingonyama": 4.5938,
+    "radix64_executed_structure_upper": 4.0,
+    "construction_part3_lower_bound": 19,
+    "construction_best_hybrid": 4.0,
+    "adds_radix2": 28
+   },
+   "babybear": {
+    "in_base_field": false,
+    "radix2_PREREG": 14.0,
+    "plonky3_radix2_dit": 13.0,
+    "construction_part3_lower_bound": 19
+   },
+   "construction_fewer_than_best_baseline": false
+  },
+  "29": {
+   "N": 536870912,
+   "goldilocks": {
+    "radix2_PREREG": 14.5,
+    "plonky3_radix2_dit": 13.5,
+    "radix64_ingonyama": 4.7578,
+    "radix64_executed_structure_upper": 4.0,
+    "construction_part3_lower_bound": 19,
+    "construction_best_hybrid": 4.0,
+    "adds_radix2": 29
+   },
+   "babybear": {
+    "in_base_field": false,
+    "radix2_PREREG": 14.5,
+    "plonky3_radix2_dit": 13.5,
+    "construction_part3_lower_bound": 19
+   },
+   "construction_fewer_than_best_baseline": false
+  },
+  "30": {
+   "N": 1073741824,
+   "goldilocks": {
+    "radix2_PREREG": 15.0,
+    "plonky3_radix2_dit": 14.0,
+    "radix64_ingonyama": 4.9219,
+    "radix64_executed_structure_upper": 4.0,
+    "construction_part3_lower_bound": 19,
+    "construction_best_hybrid": 4.0,
+    "adds_radix2": 30
+   },
+   "babybear": {
+    "in_base_field": false,
+    "radix2_PREREG": 15.0,
+    "plonky3_radix2_dit": 14.0,
+    "construction_part3_lower_bound": 19
+   },
+   "construction_fewer_than_best_baseline": false
+  }
+ }
+}

@@ -1,0 +1,39 @@
+R027 verify.py, python 3.15.2
+
+1. Calculator agreement on the published result files
+PASS round 2 (PREREG v2): A and B agree on 20 sets, both globals, ratio grids: 0 mismatches
+PASS round 2 mode (i) global: k = 6147 at m = 2049
+PASS round 2 mode (ii) global: k = 3678112681945490815392964531846932031265069, L = 7, q = 2^27: log2 k with q^L labels = 141.399946
+PASS round 2 per-set wins: mode (i) sets 11-20, mode (ii) sets 18 and 20
+PASS round 1 (PREREG v1, kept on record): only the log2 log2 W_paper column differs: 20 mismatches, all in log2log2_W_paper
+PASS round 1 mode (i) global under the v1 rule: k = 1539 at m = 513
+PASS viability lane: v3A and v3B agree on 24 variants and both budget tables: 0 mismatches over 596 fields
+PASS viability lane control (rho 4, P1, Wp, Bi) reproduces k = 6147 at m = 2049
+PASS viability lane best variant (rho 2, P2, Wf, Be): butterfly k = 38, Sussman k = 82: window [6, 13], calls 154265/4096
+
+2. Independent recomputation (this file's own code)
+PASS mode (i): least winning odd m is 2049, so k = A + m = 6147: calls 4096.0000 against A = 4098, ratio (calls + m)/k = 0.999675
+PASS control: the round-1 rule (1 call per stage) gives the recorded k = 1539 at m = 513, not 6147
+PASS mode (ii): m = 1226037560648496938464321510615643384072301, L = 7, q = 2^27 wins with k = A + m as published: A - calls = 1.66, log2 k = 141.399946
+PASS mode (ii): m - 2 with the same L, q does not win: A - calls = -1.46
+PASS D_rank = L(q - 2) + 2 against a brute-force F_2 rank on 7 small (L, q)
+PASS lean variant (rho 2, P2, Wf, Be) first beats the butterfly at k = 38 (m = 19, window [6, 13]): calls 154265/4096 = 37.6624 against 38
+PASS lean variant first beats Sussman (3/4)k + 1/4 at k = 82 (m = 41): calls 61.0309 against 61.75
+PASS projector stage: Q = I - (1/2) v v^T, computed with 7 gates per 4 entries (7m/4 per entry for m queries)
+PASS projector stage at k = 16 and 40 is 7.0 and 17.5 times the butterfly budget of 2 per stage
+PASS codelets: cheapest recorded circuits G = 71 (N = 16), 524 (N = 64); O = 91, 636; all exact: butterfly 64 and 384
+PASS codelets: any predictor stage costs at least (7m/4 + 1) N = 72 > 64 (N = 16), 400 > 384 (N = 64)
+PASS predictor alone: the depth-1 interpolant z(1 - 2(c - u)) gives -3z at c = u + 2, relative error 4
+
+3. Size of the crossover against physical counts
+PASS 2^6147 has 1,851 decimal digits: log10 2^6147 = 1850.43
+PASS 2^38 = 274,877,906,944 and 2^40 = 1,099,511,627,776
+PASS atoms in the observable universe about 7.31 x 10^79 (80 digits): log10 = 79.86
+PASS atoms in the Earth about 1.41 x 10^50 (51 digits): log10 = 50.15
+PASS pixels in a 12-megapixel photo: 12,000,000 has 8 digits
+PASS 2^6147 lies between (atoms)^23 and (atoms)^24: log10 2^6147 / log10 atoms = 23.17
+
+4. Exact toy
+PASS m = 3 toy over F_65537: 1,000 batches exact, controls fail (src/toy/check.py): RESULT: PASS
+
+ALL PASS

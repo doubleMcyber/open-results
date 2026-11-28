@@ -1,0 +1,954 @@
+{
+ "date": "2026-11-27 PST",
+ "spec": "notes/PREREG_v3.md R4, R6",
+ "R4": {
+  "verdict": "kill",
+  "certificate": "relative L2 error <= 2^-8 on every input (stated before computing)",
+  "stage_cost": "7m/4 gates per entry per stage (workers/v3A/stage.json best, track (b))",
+  "cost": [
+   {
+    "k": 12,
+    "butterfly": 12,
+    "sussman": 9.25,
+    "best_D1": {
+     "m": 6,
+     "extra_butterfly_bits": 0,
+     "D": 1,
+     "gates_per_entry": 10.5
+    },
+    "best_full_window": {
+     "m": 2,
+     "extra_butterfly_bits": 8,
+     "D": 2,
+     "gates_per_entry": 15.0
+    },
+    "D_max_below_butterfly_at_m=k//2": 1
+   },
+   {
+    "k": 13,
+    "butterfly": 13,
+    "sussman": 10.0,
+    "best_D1": {
+     "m": 6,
+     "extra_butterfly_bits": 1,
+     "D": 1,
+     "gates_per_entry": 11.5
+    },
+    "best_full_window": {
+     "m": 2,
+     "extra_butterfly_bits": 9,
+     "D": 2,
+     "gates_per_entry": 16.0
+    },
+    "D_max_below_butterfly_at_m=k//2": 1
+   },
+   {
+    "k": 14,
+    "butterfly": 14,
+    "sussman": 10.75,
+    "best_D1": {
+     "m": 7,
+     "extra_butterfly_bits": 0,
+     "D": 1,
+     "gates_per_entry": 12.25
+    },
+    "best_full_window": {
+     "m": 2,
+     "extra_butterfly_bits": 10,
+     "D": 2,
+     "gates_per_entry": 17.0
+    },
+    "D_max_below_butterfly_at_m=k//2": 1
+   },
+   {
+    "k": 15,
+    "butterfly": 15,
+    "sussman": 11.5,
+    "best_D1": {
+     "m": 7,
+     "extra_butterfly_bits": 1,
+     "D": 1,
+     "gates_per_entry": 13.25
+    },
+    "best_full_window": {
+     "m": 2,
+     "extra_butterfly_bits": 11,
+     "D": 2,
+     "gates_per_entry": 18.0
+    },
+    "D_max_below_butterfly_at_m=k//2": 1
+   }
+  ],
+  "windows_meeting_certificate_on_both_inputs": [
+   [
+    0,
+    6
+   ]
+  ],
+  "full_window_cost_m6": 63.0,
+  "butterfly_m6": 12,
+  "D1_gauss_median_best": 2.3210433068860254,
+  "concentrated_rel_err_by_D": {
+   "0": 2.0,
+   "1": 4.0,
+   "2": 8.0,
+   "3": 16.0,
+   "4": 31.999999999999943,
+   "5": 64.0
+  },
+  "checks": {
+   "H_equals_PiDFD_maxabs": 8.881784197001252e-16,
+   "full_window_rel_err": 1.1365326137844388e-13
+  },
+  "deciding": "only D <= 1 is cheaper than the butterfly (10.5 vs 12 at k = 12); there the concentrated input has relative error exactly 2^(D+1) >= 2 > 2^-8; the only certified window [0, 6] costs 63"
+ },
+ "R6": {
+  "distributed_3D_FFT": {
+   "verdict": "kill",
+   "cost_model": "complex words crossing one processor bisection (16 bytes each at complex128)",
+   "baseline": "Koopman-Bisseling Alg. 2.2/2.3 simulated, words across cut = |A||B|/N",
+   "construction_lower_bound": "any linear algorithm sends >= rank F[B,A] >= |A||B|/N words A->B",
+   "runs": [
+    {
+     "ns": [
+      64
+     ],
+     "ps": [
+      4
+     ],
+     "N": 64,
+     "rel_err_vs_numpy": 3.117763035339148e-16,
+     "words_A_to_B": 16,
+     "words_B_to_A": 16,
+     "rank_F_outB_inA": 16,
+     "frobenius_bound_|A||B|/N": 16.0,
+     "baseline_meets_lower_bound": true
+    },
+    {
+     "ns": [
+      16,
+      16
+     ],
+     "ps": [
+      4,
+      2
+     ],
+     "N": 256,
+     "rel_err_vs_numpy": 2.3964179902441464e-16,
+     "words_A_to_B": 64,
+     "words_B_to_A": 64,
+     "rank_F_outB_inA": 64,
+     "frobenius_bound_|A||B|/N": 64.0,
+     "baseline_meets_lower_bound": true
+    },
+    {
+     "ns": [
+      4,
+      4,
+      4
+     ],
+     "ps": [
+      2,
+      2,
+      1
+     ],
+     "N": 64,
+     "rel_err_vs_numpy": 1.2300458565515834e-16,
+     "words_A_to_B": 16,
+     "words_B_to_A": 16,
+     "rank_F_outB_inA": 16,
+     "frobenius_bound_|A||B|/N": 16.0,
+     "baseline_meets_lower_bound": true
+    },
+    {
+     "ns": [
+      8,
+      8,
+      8
+     ],
+     "ps": [
+      2,
+      2,
+      2
+     ],
+     "N": 512,
+     "rel_err_vs_numpy": 4.298514592271407e-16,
+     "words_A_to_B": 128,
+     "words_B_to_A": 128,
+     "rank_F_outB_inA": 128,
+     "frobenius_bound_|A||B|/N": 128.0,
+     "baseline_meets_lower_bound": true
+    }
+   ],
+   "deciding": "baseline equals the lower bound in every run (16 of 16, 64, 16, 128), so no algorithm sends fewer"
+  },
+  "GF2x_products": {
+   "verdict": "kill",
+   "rule_feasible_T": [
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40
+   ],
+   "rule_infeasible_T": [
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18
+   ],
+   "min_eB_feasible": {
+    "10": null,
+    "11": null,
+    "12": null,
+    "13": null,
+    "14": null,
+    "15": null,
+    "16": null,
+    "17": null,
+    "18": null,
+    "19": 98820,
+    "20": 118260,
+    "21": 118260,
+    "22": 118260,
+    "23": 236520,
+    "24": 236520,
+    "25": 529740,
+    "26": 529740,
+    "27": 733860,
+    "28": 733860,
+    "29": 733860,
+    "30": 827820,
+    "31": 827820,
+    "32": 1655640,
+    "33": 1655640,
+    "34": 2935440,
+    "35": 2935440,
+    "36": 3844260,
+    "37": 3844260,
+    "38": 4320540,
+    "39": 4320540,
+    "40": 4320540
+   },
+   "model_count": [
+    {
+     "T": 10,
+     "infeasible": true
+    },
+    {
+     "T": 11,
+     "infeasible": true
+    },
+    {
+     "T": 12,
+     "infeasible": true
+    },
+    {
+     "T": 13,
+     "infeasible": true
+    },
+    {
+     "T": 14,
+     "infeasible": true
+    },
+    {
+     "T": 15,
+     "infeasible": true
+    },
+    {
+     "T": 16,
+     "infeasible": true
+    },
+    {
+     "T": 17,
+     "infeasible": true
+    },
+    {
+     "T": 18,
+     "infeasible": true
+    },
+    {
+     "T": 19,
+     "log2_Ncap": 2.4074845646651264,
+     "A_with_conversion": {
+      "baseline_wordops_per_bit": 7.34375,
+      "construction_min_wordops_per_bit": 74.60078125000001,
+      "ratio": 10.15840425531915,
+      "argmin_log2N": 2.34375,
+      "argmin_sum_c": 48.6
+     },
+     "B_no_conversion": {
+      "baseline_wordops_per_bit": 2.0,
+      "construction_min_wordops_per_bit": 20.95703125,
+      "ratio": 10.478515625,
+      "argmin_log2N": 1.59375,
+      "argmin_sum_c": 18.0
+     }
+    },
+    {
+     "T": 20,
+     "log2_Ncap": 3.148397343347996,
+     "A_with_conversion": {
+      "baseline_wordops_per_bit": 8.234375,
+      "construction_min_wordops_per_bit": 84.33203125,
+      "ratio": 10.24146110056926,
+      "argmin_log2N": 1.59375,
+      "argmin_sum_c": 18.0
+     },
+     "B_no_conversion": {
+      "baseline_wordops_per_bit": 2.140625,
+      "construction_min_wordops_per_bit": 22.082031250000004,
+      "ratio": 10.315693430656935,
+      "argmin_log2N": 1.59375,
+      "argmin_sum_c": 18.0
+     }
+    },
+    {
+     "T": 21,
+     "log2_Ncap": 4.1483973433479955,
+     "A_with_conversion": {
+      "baseline_wordops_per_bit": 9.875,
+      "construction_min_wordops_per_bit": 76.49011948529412,
+      "ratio": 7.7458348845867455,
+      "argmin_log2N": 4.09375,
+      "argmin_sum_c": 57.1764705882353
+     },
+     "B_no_conversion": {
+      "baseline_wordops_per_bit": 2.28125,
+      "construction_min_wordops_per_bit": 20.94621394230769,
+      "ratio": 9.181902002107481,
+      "argmin_log2N": 3.71875,
+      "argmin_sum_c": 18.692307692307693
+     }
+    },
+    {
+     "T": 22,
+     "log2_Ncap": 5.1483973433479955,
+     "A_with_conversion": {
+      "baseline_wordops_per_bit": 10.203125,
+      "construction_min_wordops_per_bit": 73.32173295454547,
+      "ratio": 7.186203536126968,
+      "argmin_log2N": 5.0625,
+      "argmin_sum_c": 40.09090909090909
+     },
+     "B_no_conversion": {
+      "baseline_wordops_per_bit": 2.421875,
+      "construction_min_wordops_per_bit": 22.071213942307693,
+      "ratio": 9.113275434243176,
+      "argmin_log2N": 3.71875,
+      "argmin_sum_c": 18.692307692307693
+     }
+    },
+    {
+     "T": 23,
+     "log2_Ncap": 5.1483973433479955,
+     "A_with_conversion": {
+      "baseline_wordops_per_bit": 10.71875,
+      "construction_min_wordops_per_bit": 86.41418850806451,
+      "ratio": 8.061965108624095,
+      "argmin_log2N": 4.96875,
+      "argmin_sum_c": 31.35483870967742
+     },
+     "B_no_conversion": {
+      "baseline_wordops_per_bit": 2.5625,
+      "construction_min_wordops_per_bit": 23.196213942307693,
+      "ratio": 9.05218105065666,
+      "argmin_log2N": 3.71875,
+      "argmin_sum_c": 18.692307692307693
+     }
+    },
+    {
+     "T": 24,
+     "log2_Ncap": 6.1483973433479955,
+     "A_with_conversion": {
+      "baseline_wordops_per_bit": 11.234375,
+      "construction_min_wordops_per_bit": 86.30458192567566,
+      "ratio": 7.682188099086568,
+      "argmin_log2N": 5.21875,
+      "argmin_sum_c": 26.27027027027027
+     },
+     "B_no_conversion": {
+      "baseline_wordops_per_bit": 2.703125,
+      "construction_min_wordops_per_bit": 24.054581925675677,
+      "ratio": 8.898804874238401,
+      "argmin_log2N": 5.21875,
+      "argmin_sum_c": 26.27027027027027
+     }
+    },
+    {
+     "T": 25,
+     "log2_Ncap": 5.98507507672993,
+     "A_with_conversion": {
+      "baseline_wordops_per_bit": 12.125,
+      "construction_min_wordops_per_bit": 90.42958192567568,
+      "ratio": 7.4581098495402625,
+      "argmin_log2N": 5.21875,
+      "argmin_sum_c": 26.27027027027027
+     },
+     "B_no_conversion": {
+      "baseline_wordops_per_bit": 2.84375,
+      "construction_min_wordops_per_bit": 25.179581925675677,
+      "ratio": 8.85435847935848,
+      "argmin_log2N": 5.21875,
+      "argmin_sum_c": 26.27027027027027
+     }
+    },
+    {
+     "T": 26,
+     "log2_Ncap": 6.98507507672993,
+     "A_with_conversion": {
+      "baseline_wordops_per_bit": 12.640625,
+      "construction_min_wordops_per_bit": 90.84890071902655,
+      "ratio": 7.187057658859949,
+      "argmin_log2N": 6.84375,
+      "argmin_sum_c": 32.25663716814159
+     },
+     "B_no_conversion": {
+      "baseline_wordops_per_bit": 2.984375,
+      "construction_min_wordops_per_bit": 25.598900719026545,
+      "ratio": 8.577642125747115,
+      "argmin_log2N": 6.84375,
+      "argmin_sum_c": 32.25663716814159
+     }
+    },
+    {
+     "T": 27,
+     "log2_Ncap": 7.514854662181778,
+     "A_with_conversion": {
+      "baseline_wordops_per_bit": 13.53125,
+      "construction_min_wordops_per_bit": 93.18591564685315,
+      "ratio": 6.886718939259355,
+      "argmin_log2N": 7.1875,
+      "argmin_sum_c": 40.78321678321679
+     },
+     "B_no_conversion": {
+      "baseline_wordops_per_bit": 3.125,
+      "construction_min_wordops_per_bit": 26.723900719026545,
+      "ratio": 8.551648230088494,
+      "argmin_log2N": 6.84375,
+      "argmin_sum_c": 32.25663716814159
+     }
+    },
+    {
+     "T": 28,
+     "log2_Ncap": 8.514854662181778,
+     "A_with_conversion": {
+      "baseline_wordops_per_bit": 14.421875,
+      "construction_min_wordops_per_bit": 92.0409122562674,
+      "ratio": 6.382035086025042,
+      "argmin_log2N": 8.5,
+      "argmin_sum_c": 36.551532033426184
+     },
+     "B_no_conversion": {
+      "baseline_wordops_per_bit": 3.265625,
+      "construction_min_wordops_per_bit": 26.79091225626741,
+      "ratio": 8.203915714837867,
+      "argmin_log2N": 8.5,
+      "argmin_sum_c": 36.551532033426184
+     }
+    },
+    {
+     "T": 29,
+     "log2_Ncap": 9.514854662181778,
+     "A_with_conversion": {
+      "baseline_wordops_per_bit": 16.0625,
+      "construction_min_wordops_per_bit": 96.1659122562674,
+      "ratio": 5.986982864203418,
+      "argmin_log2N": 8.5,
+      "argmin_sum_c": 36.551532033426184
+     },
+     "B_no_conversion": {
+      "baseline_wordops_per_bit": 3.40625,
+      "construction_min_wordops_per_bit": 27.915912256267404,
+      "ratio": 8.195497176151898,
+      "argmin_log2N": 8.5,
+      "argmin_sum_c": 36.551532033426184
+     }
+    },
+    {
+     "T": 30,
+     "log2_Ncap": 10.34104242129039,
+     "A_with_conversion": {
+      "baseline_wordops_per_bit": 16.578125,
+      "construction_min_wordops_per_bit": 95.58860242357198,
+      "ratio": 5.765947742797933,
+      "argmin_log2N": 10.3125,
+      "argmin_sum_c": 54.347546259050674
+     },
+     "B_no_conversion": {
+      "baseline_wordops_per_bit": 3.546875,
+      "construction_min_wordops_per_bit": 29.040912256267404,
+      "ratio": 8.187746186789047,
+      "argmin_log2N": 8.5,
+      "argmin_sum_c": 36.551532033426184
+     }
+    },
+    {
+     "T": 31,
+     "log2_Ncap": 11.34104242129039,
+     "A_with_conversion": {
+      "baseline_wordops_per_bit": 17.46875,
+      "construction_min_wordops_per_bit": 98.76077832769597,
+      "ratio": 5.653568705699948,
+      "argmin_log2N": 11.3125,
+      "argmin_sum_c": 71.2658177477119
+     },
+     "B_no_conversion": {
+      "baseline_wordops_per_bit": 3.6875,
+      "construction_min_wordops_per_bit": 30.16591225626741,
+      "ratio": 8.180586374580994,
+      "argmin_log2N": 8.5,
+      "argmin_sum_c": 36.551532033426184
+     }
+    },
+    {
+     "T": 32,
+     "log2_Ncap": 11.34104242129039,
+     "A_with_conversion": {
+      "baseline_wordops_per_bit": 18.359375,
+      "construction_min_wordops_per_bit": 102.88577832769599,
+      "ratio": 5.603991330189398,
+      "argmin_log2N": 11.3125,
+      "argmin_sum_c": 71.2658177477119
+     },
+     "B_no_conversion": {
+      "baseline_wordops_per_bit": 3.828125,
+      "construction_min_wordops_per_bit": 31.29091225626741,
+      "ratio": 8.173952589392304,
+      "argmin_log2N": 8.5,
+      "argmin_sum_c": 36.551532033426184
+     }
+    },
+    {
+     "T": 33,
+     "log2_Ncap": 12.34104242129039,
+     "A_with_conversion": {
+      "baseline_wordops_per_bit": 20.0,
+      "construction_min_wordops_per_bit": 99.9871261985751,
+      "ratio": 4.999356309928755,
+      "argmin_log2N": 12.21875,
+      "argmin_sum_c": 55.24383972573388
+     },
+     "B_no_conversion": {
+      "baseline_wordops_per_bit": 3.96875,
+      "construction_min_wordops_per_bit": 31.737126198575098,
+      "ratio": 7.996756207514985,
+      "argmin_log2N": 12.21875,
+      "argmin_sum_c": 55.24383972573388
+     }
+    },
+    {
+     "T": 34,
+     "log2_Ncap": 12.514854662181778,
+     "A_with_conversion": {
+      "baseline_wordops_per_bit": 20.890625,
+      "construction_min_wordops_per_bit": 107.11212619857508,
+      "ratio": 5.127282031943759,
+      "argmin_log2N": 12.21875,
+      "argmin_sum_c": 55.24383972573388
+     },
+     "B_no_conversion": {
+      "baseline_wordops_per_bit": 4.109375,
+      "construction_min_wordops_per_bit": 32.8621261985751,
+      "ratio": 7.996867211820556,
+      "argmin_log2N": 12.21875,
+      "argmin_sum_c": 55.24383972573388
+     }
+    },
+    {
+     "T": 35,
+     "log2_Ncap": 13.514854662181778,
+     "A_with_conversion": {
+      "baseline_wordops_per_bit": 22.53125,
+      "construction_min_wordops_per_bit": 109.05967891247965,
+      "ratio": 4.84037409875083,
+      "argmin_log2N": 13.53125,
+      "argmin_sum_c": 67.50578753322472
+     },
+     "B_no_conversion": {
+      "baseline_wordops_per_bit": 4.25,
+      "construction_min_wordops_per_bit": 33.9871261985751,
+      "ratio": 7.996970870252964,
+      "argmin_log2N": 12.21875,
+      "argmin_sum_c": 55.24383972573388
+     }
+    },
+    {
+     "T": 36,
+     "log2_Ncap": 14.125725517034065,
+     "A_with_conversion": {
+      "baseline_wordops_per_bit": 24.171875,
+      "construction_min_wordops_per_bit": 110.65981636587969,
+      "ratio": 4.5780402375024565,
+      "argmin_log2N": 14.03125,
+      "argmin_sum_c": 73.03985395135837
+     },
+     "B_no_conversion": {
+      "baseline_wordops_per_bit": 4.390625,
+      "construction_min_wordops_per_bit": 34.84549418194308,
+      "ratio": 7.936340311901627,
+      "argmin_log2N": 13.71875,
+      "argmin_sum_c": 62.82180230369646
+     }
+    },
+    {
+     "T": 37,
+     "log2_Ncap": 15.125725517034065,
+     "A_with_conversion": {
+      "baseline_wordops_per_bit": 27.3125,
+      "construction_min_wordops_per_bit": 110.42943513383895,
+      "ratio": 4.043182979728657,
+      "argmin_log2N": 15.15625,
+      "argmin_sum_c": 72.561154047141
+     },
+     "B_no_conversion": {
+      "baseline_wordops_per_bit": 4.53125,
+      "construction_min_wordops_per_bit": 35.97049418194308,
+      "ratio": 7.938315957394336,
+      "argmin_log2N": 13.71875,
+      "argmin_sum_c": 62.82180230369646
+     }
+    },
+    {
+     "T": 38,
+     "log2_Ncap": 15.957219792677087,
+     "A_with_conversion": {
+      "baseline_wordops_per_bit": 27.640625,
+      "construction_min_wordops_per_bit": 113.63981297529398,
+      "ratio": 4.11133297366807,
+      "argmin_log2N": 15.34375,
+      "argmin_sum_c": 68.80816920156778
+     },
+     "B_no_conversion": {
+      "baseline_wordops_per_bit": 4.671875,
+      "construction_min_wordops_per_bit": 36.389812975293964,
+      "ratio": 7.789123847554561,
+      "argmin_log2N": 15.34375,
+      "argmin_sum_c": 68.80816920156778
+     }
+    },
+    {
+     "T": 39,
+     "log2_Ncap": 16.957219792677087,
+     "A_with_conversion": {
+      "baseline_wordops_per_bit": 28.15625,
+      "construction_min_wordops_per_bit": 113.85846935612575,
+      "ratio": 4.043808012648196,
+      "argmin_log2N": 16.96875,
+      "argmin_sum_c": 73.7243365660041
+     },
+     "B_no_conversion": {
+      "baseline_wordops_per_bit": 4.8125,
+      "construction_min_wordops_per_bit": 36.60846935612577,
+      "ratio": 7.6069546714027565,
+      "argmin_log2N": 16.96875,
+      "argmin_sum_c": 73.7243365660041
+     }
+    },
+    {
+     "T": 40,
+     "log2_Ncap": 17.957219792677087,
+     "A_with_conversion": {
+      "baseline_wordops_per_bit": 28.671875,
+      "construction_min_wordops_per_bit": 115.91670812425079,
+      "ratio": 4.042871564006567,
+      "argmin_log2N": 17.4375,
+      "argmin_sum_c": 81.51410999600415
+     },
+     "B_no_conversion": {
+      "baseline_wordops_per_bit": 4.953125,
+      "construction_min_wordops_per_bit": 37.73346935612577,
+      "ratio": 7.6181136870411645,
+      "argmin_log2N": 16.96875,
+      "argmin_sum_c": 73.7243365660041
+     }
+    }
+   ],
+   "min_ratio_construction_over_baseline": {
+    "A_with_conversion": 4.042871564006567,
+    "B_no_conversion": 7.6069546714027565
+   },
+   "packing_check_mismatches": {
+    "e3r2N3n2": 0,
+    "e6r3N4n8": 0
+   },
+   "deciding": "no parameters exist for n < 1.13 * 2^18 bits (all BIKE and HQC sizes); for n = 2^19..2^40 the construction's model count is >= 4.04x Chen et al. Alg. 4 (>= 7.6x without the conversion term)"
+  },
+  "MPC_FHE_parity": {
+   "verdict": "kill",
+   "cost_model": "secure multiplications (MulPub counted as one) per parity; openings listed",
+   "rows": [
+    {
+     "m": 2,
+     "baseline_mults_total": 1,
+     "baseline_mults_online": 0,
+     "baseline_openings": 1,
+     "construction_min_mults": 1,
+     "construction_horner_full_window_mults": 2,
+     "construction_fewer": false
+    },
+    {
+     "m": 3,
+     "baseline_mults_total": 1,
+     "baseline_mults_online": 0,
+     "baseline_openings": 1,
+     "construction_min_mults": 2,
+     "construction_horner_full_window_mults": 3,
+     "construction_fewer": false
+    },
+    {
+     "m": 4,
+     "baseline_mults_total": 1,
+     "baseline_mults_online": 0,
+     "baseline_openings": 1,
+     "construction_min_mults": 2,
+     "construction_horner_full_window_mults": 4,
+     "construction_fewer": false
+    },
+    {
+     "m": 8,
+     "baseline_mults_total": 1,
+     "baseline_mults_online": 0,
+     "baseline_openings": 1,
+     "construction_min_mults": 3,
+     "construction_horner_full_window_mults": 8,
+     "construction_fewer": false
+    },
+    {
+     "m": 16,
+     "baseline_mults_total": 1,
+     "baseline_mults_online": 0,
+     "baseline_openings": 1,
+     "construction_min_mults": 4,
+     "construction_horner_full_window_mults": 16,
+     "construction_fewer": false
+    },
+    {
+     "m": 64,
+     "baseline_mults_total": 1,
+     "baseline_mults_online": 0,
+     "baseline_openings": 1,
+     "construction_min_mults": 6,
+     "construction_horner_full_window_mults": 64,
+     "construction_fewer": false
+    },
+    {
+     "m": 1024,
+     "baseline_mults_total": 1,
+     "baseline_mults_online": 0,
+     "baseline_openings": 1,
+     "construction_min_mults": 10,
+     "construction_horner_full_window_mults": 1024,
+     "construction_fewer": false
+    },
+    {
+     "m": 1048576,
+     "baseline_mults_total": 1,
+     "baseline_mults_online": 0,
+     "baseline_openings": 1,
+     "construction_min_mults": 20,
+     "construction_horner_full_window_mults": 1048576,
+     "construction_fewer": false
+    },
+    {
+     "m": 1099511627776,
+     "baseline_mults_total": 1,
+     "baseline_mults_online": 0,
+     "baseline_openings": 1,
+     "construction_min_mults": 40,
+     "construction_horner_full_window_mults": 1099511627776,
+     "construction_fewer": false
+    }
+   ],
+   "mod2_simulation": {
+    "1": {
+     "mismatches": 0,
+     "mul_per_run": 1.0,
+     "openings_per_run_incl_check": 2.0
+    },
+    "2": {
+     "mismatches": 0,
+     "mul_per_run": 1.0,
+     "openings_per_run_incl_check": 2.0
+    },
+    "3": {
+     "mismatches": 0,
+     "mul_per_run": 1.0,
+     "openings_per_run_incl_check": 2.0
+    },
+    "4": {
+     "mismatches": 0,
+     "mul_per_run": 1.0,
+     "openings_per_run_incl_check": 2.0
+    },
+    "5": {
+     "mismatches": 0,
+     "mul_per_run": 1.0,
+     "openings_per_run_incl_check": 2.0
+    },
+    "6": {
+     "mismatches": 0,
+     "mul_per_run": 1.0,
+     "openings_per_run_incl_check": 2.0
+    },
+    "7": {
+     "mismatches": 0,
+     "mul_per_run": 1.0,
+     "openings_per_run_incl_check": 2.0
+    },
+    "8": {
+     "mismatches": 0,
+     "mul_per_run": 1.0,
+     "openings_per_run_incl_check": 2.0
+    },
+    "9": {
+     "mismatches": 0,
+     "mul_per_run": 1.0,
+     "openings_per_run_incl_check": 2.0
+    },
+    "10": {
+     "mismatches": 0,
+     "mul_per_run": 1.0,
+     "openings_per_run_incl_check": 2.0
+    }
+   },
+   "fhe_note": "with plaintext modulus 2 (binary FHE, or GF(2) sharing) parity is a sum: 0 multiplications for baseline and construction alike",
+   "deciding": "baseline 1 multiplication (0 online) + 1 opening for every m; construction >= ceil(log2 m) >= 1"
+  },
+  "swap_corollary_transposes": {
+   "verdict": "kill",
+   "cost_model": "passes over the data in the Aggarwal-Vitter model (one pass = N/B block reads and N/B block writes); a pencil stage needs every entry of the array, so it costs >= 1 pass",
+   "exact_checks": {
+    "F3_m2": 0,
+    "F5_m3": 0,
+    "control_F5_m3_D2_fails_of_8": 8
+   },
+   "S_min": {
+    "2": {
+     "full_window_stages": 2,
+     "repair_min_stages": null,
+     "S_min": 2
+    },
+    "3": {
+     "full_window_stages": 3,
+     "repair_min_stages": null,
+     "S_min": 3
+    },
+    "4": {
+     "full_window_stages": 4,
+     "repair_min_stages": null,
+     "S_min": 4
+    },
+    "5": {
+     "full_window_stages": 5,
+     "repair_min_stages": null,
+     "S_min": 5
+    },
+    "6": {
+     "full_window_stages": 6,
+     "repair_min_stages": null,
+     "S_min": 6
+    },
+    "7": {
+     "full_window_stages": 7,
+     "repair_min_stages": null,
+     "S_min": 7
+    },
+    "8": {
+     "full_window_stages": 8,
+     "repair_min_stages": null,
+     "S_min": 8
+    },
+    "9": {
+     "full_window_stages": 9,
+     "repair_min_stages": null,
+     "S_min": 9
+    },
+    "10": {
+     "full_window_stages": 10,
+     "repair_min_stages": null,
+     "S_min": 10
+    },
+    "11": {
+     "full_window_stages": 11,
+     "repair_min_stages": null,
+     "S_min": 11
+    },
+    "12": {
+     "full_window_stages": 12,
+     "repair_min_stages": 22,
+     "S_min": 12
+    },
+    "13": {
+     "full_window_stages": 13,
+     "repair_min_stages": 24,
+     "S_min": 13
+    },
+    "14": {
+     "full_window_stages": 14,
+     "repair_min_stages": 24,
+     "S_min": 14
+    },
+    "15": {
+     "full_window_stages": 15,
+     "repair_min_stages": 26,
+     "S_min": 15
+    },
+    "16": {
+     "full_window_stages": 16,
+     "repair_min_stages": 28,
+     "S_min": 16
+    },
+    "17": {
+     "full_window_stages": 17,
+     "repair_min_stages": 30,
+     "S_min": 17
+    },
+    "18": {
+     "full_window_stages": 18,
+     "repair_min_stages": 30,
+     "S_min": 18
+    },
+    "19": {
+     "full_window_stages": 19,
+     "repair_min_stages": 32,
+     "S_min": 19
+    },
+    "20": {
+     "full_window_stages": 20,
+     "repair_min_stages": 32,
+     "S_min": 20
+    }
+   },
+   "em_tile_transpose": {
+    "correct": true,
+    "block_reads": 512,
+    "block_writes": 512,
+    "passes": 1.0
+   },
+   "deciding": "construction >= S_min(m) = m >= 2 passes for m = 2..20; baseline 1 pass (tiles, M >= B^2 + B, simulated) and <= 2 (AV Thm 3.3, M >= B^2)"
+  }
+ }
+}

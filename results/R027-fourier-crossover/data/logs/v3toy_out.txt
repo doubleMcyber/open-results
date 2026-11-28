@@ -1,0 +1,120 @@
+# QC29 v3 toy; python 3.11.9, numpy 2.4.2, seed 20261127
+# s = max over frequencies of rows outside the window; asserted equal at every frequency to the binomial tail times W
+# stages, applications, spectral_rows are counted as executed, per batch; controls_failed=yes means each control gave a wrong answer on at least one batch
+# verify field=F65537 m=2: Q_j^2 = I yes; Q_j commute yes; S Q_j S^-1 = diag((-1)^(X_j Z_j)) yes
+# monomial field=F65537 m=2: H[r,c] = 4 * rowsign[r] * F[perm[r],c] * colsign[c] verified on all 16x16 entries
+#   closed form (verified): r=(a,b) -> perm[r]=(b,a), rowsign=(-1)^(a.b), c=(x,y): colsign=(-1)^(x.y)
+#   perm    = [0, 4, 8, 12, 1, 5, 9, 13, 2, 6, 10, 14, 3, 7, 11, 15]
+#   rowsign = +++++-+-++--+--+
+#   colsign = +++++-+-++--+--+
+# verify field=F65537 m=3: Q_j^2 = I yes; Q_j commute yes; S Q_j S^-1 = diag((-1)^(X_j Z_j)) yes
+# monomial field=F65537 m=3: H[r,c] = 8 * rowsign[r] * F[perm[r],c] * colsign[c] verified on all 64x64 entries
+#   closed form (verified): r=(a,b) -> perm[r]=(b,a), rowsign=(-1)^(a.b), c=(x,y): colsign=(-1)^(x.y)
+#   perm    = [0, 8, 16, 24, 32, 40, 48, 56, 1, 9, 17, 25, 33, 41, 49, 57, 2, 10, 18, 26, 34, 42, 50, 58, 3, 11, 19, 27, 35, 43, 51, 59, 4, 12, 20, 28, 36, 44, 52, 60, 5, 13, 21, 29, 37, 45, 53, 61, 6, 14, 22, 30, 38, 46, 54, 62, 7, 15, 23, 31, 39, 47, 55, 63]
+#   rowsign = +++++++++-+-+-+-++--++--+--++--+++++----+-+--+-+++----+++--+-++-
+#   colsign = +++++++++-+-+-+-++--++--+--++--+++++----+-+--+-+++----+++--+-++-
+# verify field=F65537 m=4: Q_j^2 = I yes; Q_j commute yes; S Q_j S^-1 = diag((-1)^(X_j Z_j)) yes
+# monomial field=F65537 m=4: H[r,c] = 16 * rowsign[r] * F[perm[r],c] * colsign[c] verified on all 256x256 entries
+#   closed form (verified): r=(a,b) -> perm[r]=(b,a), rowsign=(-1)^(a.b), c=(x,y): colsign=(-1)^(x.y)
+# verify field=F65537 m=5: Q_j^2 = I yes; Q_j commute yes; S Q_j S^-1 = diag((-1)^(X_j Z_j)) yes
+# monomial field=F65537 m=5: H[r,c] = 32 * rowsign[r] * F[perm[r],c] * colsign[c] verified on all 1024x1024 entries
+#   closed form (verified): r=(a,b) -> perm[r]=(b,a), rowsign=(-1)^(a.b), c=(x,y): colsign=(-1)^(x.y)
+# verify field=F65537 m=6: Q_j^2 = I yes; Q_j commute yes; S Q_j S^-1 = diag((-1)^(X_j Z_j)) yes
+# monomial field=F65537 m=6: H[r,c] = 64 * rowsign[r] * F[perm[r],c] * colsign[c] verified on all 4096x4096 entries
+#   closed form (verified): r=(a,b) -> perm[r]=(b,a), rowsign=(-1)^(a.b), c=(x,y): colsign=(-1)^(x.y)
+# verify field=Q m=2: Q_j^2 = I yes; Q_j commute yes; S Q_j S^-1 = diag((-1)^(X_j Z_j)) yes
+# monomial field=Q m=2: H[r,c] = 4 * rowsign[r] * F[perm[r],c] * colsign[c] verified on all 16x16 entries
+#   closed form (verified): r=(a,b) -> perm[r]=(b,a), rowsign=(-1)^(a.b), c=(x,y): colsign=(-1)^(x.y)
+# verify field=Q m=3: Q_j^2 = I yes; Q_j commute yes; S Q_j S^-1 = diag((-1)^(X_j Z_j)) yes
+# monomial field=Q m=3: H[r,c] = 8 * rowsign[r] * F[perm[r],c] * colsign[c] verified on all 64x64 entries
+#   closed form (verified): r=(a,b) -> perm[r]=(b,a), rowsign=(-1)^(a.b), c=(x,y): colsign=(-1)^(x.y)
+field=F65537 m=3 u=0 v=1 rho=2 s=4 stages=2 applications=2 batches=1000 exact=yes controls_failed=yes [c1_wrong=1000/1000 c2_wrong=1000/1000; spectral_rows=8fwd+8inv; pz_in_J=0]
+field=F65537 m=3 u=0 v=1 rho=3 s=4 stages=3 applications=3 batches=1000 exact=yes controls_failed=yes [c1_wrong=1000/1000 equals_lemma_4app_form=yes; spectral_rows=8fwd+8inv; pz_in_J=0]
+field=F65537 m=3 u=1 v=2 rho=2 s=2 stages=2 applications=2 batches=1000 exact=yes controls_failed=yes [c1_wrong=1000/1000 c2_wrong=1000/1000; spectral_rows=4fwd+4inv; pz_in_J=0]
+field=F65537 m=3 u=1 v=2 rho=3 s=2 stages=3 applications=3 batches=1000 exact=yes controls_failed=yes [c1_wrong=1000/1000 equals_lemma_4app_form=yes; spectral_rows=4fwd+4inv; pz_in_J=0]
+field=F65537 m=3 u=2 v=3 rho=2 s=4 stages=2 applications=2 batches=1000 exact=yes controls_failed=yes [c1_wrong=1000/1000 c2_wrong=1000/1000; spectral_rows=8fwd+8inv; pz_in_J=0]
+field=F65537 m=3 u=2 v=3 rho=3 s=4 stages=3 applications=3 batches=1000 exact=yes controls_failed=yes [c1_wrong=1000/1000 equals_lemma_4app_form=yes; spectral_rows=8fwd+8inv; pz_in_J=0]
+field=F65537 m=3 u=0 v=2 rho=2 s=1 stages=4 applications=2 batches=1000 exact=yes controls_failed=yes [c1_wrong=1000/1000 c2_wrong=1000/1000; spectral_rows=2fwd+2inv; pz_in_J=0]
+field=F65537 m=3 u=0 v=2 rho=3 s=1 stages=6 applications=3 batches=1000 exact=yes controls_failed=yes [c1_wrong=1000/1000 equals_lemma_4app_form=yes; spectral_rows=2fwd+2inv; pz_in_J=0]
+field=F65537 m=3 u=1 v=3 rho=2 s=1 stages=4 applications=2 batches=1000 exact=yes controls_failed=yes [c1_wrong=1000/1000 c2_wrong=1000/1000; spectral_rows=2fwd+2inv; pz_in_J=0]
+field=F65537 m=3 u=1 v=3 rho=3 s=1 stages=6 applications=3 batches=1000 exact=yes controls_failed=yes [c1_wrong=1000/1000 equals_lemma_4app_form=yes; spectral_rows=2fwd+2inv; pz_in_J=0]
+field=F65537 m=4 u=0 v=1 rho=2 s=11 stages=2 applications=2 batches=1000 exact=yes controls_failed=yes [c1_wrong=1000/1000 c2_wrong=1000/1000; spectral_rows=22fwd+22inv; pz_in_J=0]
+field=F65537 m=4 u=0 v=1 rho=3 s=11 stages=3 applications=3 batches=1000 exact=yes controls_failed=yes [c1_wrong=1000/1000 equals_lemma_4app_form=yes; spectral_rows=22fwd+22inv; pz_in_J=0]
+field=F65537 m=4 u=1 v=2 rho=2 s=6 stages=2 applications=2 batches=1000 exact=yes controls_failed=yes [c1_wrong=1000/1000 c2_wrong=1000/1000; spectral_rows=12fwd+12inv; pz_in_J=0]
+field=F65537 m=4 u=1 v=2 rho=3 s=6 stages=3 applications=3 batches=1000 exact=yes controls_failed=yes [c1_wrong=1000/1000 equals_lemma_4app_form=yes; spectral_rows=12fwd+12inv; pz_in_J=0]
+field=F65537 m=4 u=2 v=3 rho=2 s=6 stages=2 applications=2 batches=1000 exact=yes controls_failed=yes [c1_wrong=1000/1000 c2_wrong=1000/1000; spectral_rows=12fwd+12inv; pz_in_J=0]
+field=F65537 m=4 u=2 v=3 rho=3 s=6 stages=3 applications=3 batches=1000 exact=yes controls_failed=yes [c1_wrong=1000/1000 equals_lemma_4app_form=yes; spectral_rows=12fwd+12inv; pz_in_J=0]
+field=F65537 m=4 u=3 v=4 rho=2 s=11 stages=2 applications=2 batches=1000 exact=yes controls_failed=yes [c1_wrong=1000/1000 c2_wrong=1000/1000; spectral_rows=22fwd+22inv; pz_in_J=0]
+field=F65537 m=4 u=3 v=4 rho=3 s=11 stages=3 applications=3 batches=1000 exact=yes controls_failed=yes [c1_wrong=1000/1000 equals_lemma_4app_form=yes; spectral_rows=22fwd+22inv; pz_in_J=0]
+field=F65537 m=4 u=0 v=2 rho=2 s=5 stages=4 applications=2 batches=1000 exact=yes controls_failed=yes [c1_wrong=1000/1000 c2_wrong=1000/1000; spectral_rows=10fwd+10inv; pz_in_J=0]
+field=F65537 m=4 u=0 v=2 rho=3 s=5 stages=6 applications=3 batches=1000 exact=yes controls_failed=yes [c1_wrong=1000/1000 equals_lemma_4app_form=yes; spectral_rows=10fwd+10inv; pz_in_J=0]
+field=F65537 m=4 u=1 v=3 rho=2 s=2 stages=4 applications=2 batches=1000 exact=yes controls_failed=yes [c1_wrong=1000/1000 c2_wrong=1000/1000; spectral_rows=4fwd+4inv; pz_in_J=0]
+field=F65537 m=4 u=1 v=3 rho=3 s=2 stages=6 applications=3 batches=1000 exact=yes controls_failed=yes [c1_wrong=1000/1000 equals_lemma_4app_form=yes; spectral_rows=4fwd+4inv; pz_in_J=0]
+field=F65537 m=4 u=2 v=4 rho=2 s=5 stages=4 applications=2 batches=1000 exact=yes controls_failed=yes [c1_wrong=1000/1000 c2_wrong=1000/1000; spectral_rows=10fwd+10inv; pz_in_J=0]
+field=F65537 m=4 u=2 v=4 rho=3 s=5 stages=6 applications=3 batches=1000 exact=yes controls_failed=yes [c1_wrong=1000/1000 equals_lemma_4app_form=yes; spectral_rows=10fwd+10inv; pz_in_J=0]
+field=F65537 m=4 u=0 v=3 rho=2 s=1 stages=6 applications=2 batches=1000 exact=yes controls_failed=yes [c1_wrong=1000/1000 c2_wrong=1000/1000; spectral_rows=2fwd+2inv; pz_in_J=0]
+field=F65537 m=4 u=0 v=3 rho=3 s=1 stages=9 applications=3 batches=1000 exact=yes controls_failed=yes [c1_wrong=1000/1000 equals_lemma_4app_form=yes; spectral_rows=2fwd+2inv; pz_in_J=0]
+field=F65537 m=4 u=1 v=4 rho=2 s=1 stages=6 applications=2 batches=1000 exact=yes controls_failed=yes [c1_wrong=1000/1000 c2_wrong=1000/1000; spectral_rows=2fwd+2inv; pz_in_J=0]
+field=F65537 m=4 u=1 v=4 rho=3 s=1 stages=9 applications=3 batches=1000 exact=yes controls_failed=yes [c1_wrong=1000/1000 equals_lemma_4app_form=yes; spectral_rows=2fwd+2inv; pz_in_J=0]
+field=F65537 m=5 u=1 v=3 rho=2 s=7 stages=4 applications=2 batches=100 exact=yes controls_failed=yes [c1_wrong=100/100 c2_wrong=100/100; spectral_rows=14fwd+14inv; pz_in_J=0]
+field=F65537 m=5 u=1 v=3 rho=3 s=7 stages=6 applications=3 batches=100 exact=yes controls_failed=yes [c1_wrong=100/100 equals_lemma_4app_form=yes; spectral_rows=14fwd+14inv; pz_in_J=0]
+field=F65537 m=5 u=2 v=4 rho=2 s=7 stages=4 applications=2 batches=100 exact=yes controls_failed=yes [c1_wrong=100/100 c2_wrong=100/100; spectral_rows=14fwd+14inv; pz_in_J=0]
+field=F65537 m=5 u=2 v=4 rho=3 s=7 stages=6 applications=3 batches=100 exact=yes controls_failed=yes [c1_wrong=100/100 equals_lemma_4app_form=yes; spectral_rows=14fwd+14inv; pz_in_J=0]
+field=F65537 m=5 u=1 v=4 rho=2 s=2 stages=6 applications=2 batches=100 exact=yes controls_failed=yes [c1_wrong=100/100 c2_wrong=100/100; spectral_rows=4fwd+4inv; pz_in_J=0]
+field=F65537 m=5 u=1 v=4 rho=3 s=2 stages=9 applications=3 batches=100 exact=yes controls_failed=yes [c1_wrong=100/100 equals_lemma_4app_form=yes; spectral_rows=4fwd+4inv; pz_in_J=0]
+field=F65537 m=5 u=0 v=4 rho=2 s=1 stages=8 applications=2 batches=100 exact=yes controls_failed=yes [c1_wrong=100/100 c2_wrong=100/100; spectral_rows=2fwd+2inv; pz_in_J=0]
+field=F65537 m=5 u=0 v=4 rho=3 s=1 stages=12 applications=3 batches=100 exact=yes controls_failed=yes [c1_wrong=100/100 equals_lemma_4app_form=yes; spectral_rows=2fwd+2inv; pz_in_J=0]
+field=F65537 m=5 u=1 v=5 rho=2 s=1 stages=8 applications=2 batches=100 exact=yes controls_failed=yes [c1_wrong=100/100 c2_wrong=100/100; spectral_rows=2fwd+2inv; pz_in_J=0]
+field=F65537 m=5 u=1 v=5 rho=3 s=1 stages=12 applications=3 batches=100 exact=yes controls_failed=yes [c1_wrong=100/100 equals_lemma_4app_form=yes; spectral_rows=2fwd+2inv; pz_in_J=0]
+field=F65537 m=5 u=0 v=5 rho=2 s=0 stages=5 applications=1 batches=100 exact=yes controls_failed=n/a [full window; spectral_rows=0fwd+0inv; pz_in_J=0]
+field=F65537 m=5 u=0 v=5 rho=3 s=0 stages=5 applications=1 batches=100 exact=yes controls_failed=n/a [full window; spectral_rows=0fwd+0inv; pz_in_J=0]
+field=F65537 m=6 u=2 v=4 rho=2 s=14 stages=4 applications=2 batches=100 exact=yes controls_failed=yes [c1_wrong=100/100 c2_wrong=100/100; spectral_rows=28fwd+28inv; pz_in_J=0]
+field=F65537 m=6 u=2 v=4 rho=3 s=14 stages=6 applications=3 batches=100 exact=yes controls_failed=yes [c1_wrong=100/100 equals_lemma_4app_form=yes; spectral_rows=28fwd+28inv; pz_in_J=0]
+field=F65537 m=6 u=1 v=4 rho=2 s=8 stages=6 applications=2 batches=100 exact=yes controls_failed=yes [c1_wrong=100/100 c2_wrong=100/100; spectral_rows=16fwd+16inv; pz_in_J=0]
+field=F65537 m=6 u=1 v=4 rho=3 s=8 stages=9 applications=3 batches=100 exact=yes controls_failed=yes [c1_wrong=100/100 equals_lemma_4app_form=yes; spectral_rows=16fwd+16inv; pz_in_J=0]
+field=F65537 m=6 u=2 v=5 rho=2 s=8 stages=6 applications=2 batches=100 exact=yes controls_failed=yes [c1_wrong=100/100 c2_wrong=100/100; spectral_rows=16fwd+16inv; pz_in_J=0]
+field=F65537 m=6 u=2 v=5 rho=3 s=8 stages=9 applications=3 batches=100 exact=yes controls_failed=yes [c1_wrong=100/100 equals_lemma_4app_form=yes; spectral_rows=16fwd+16inv; pz_in_J=0]
+field=F65537 m=6 u=1 v=5 rho=2 s=2 stages=8 applications=2 batches=100 exact=yes controls_failed=yes [c1_wrong=100/100 c2_wrong=100/100; spectral_rows=4fwd+4inv; pz_in_J=0]
+field=F65537 m=6 u=1 v=5 rho=3 s=2 stages=12 applications=3 batches=100 exact=yes controls_failed=yes [c1_wrong=100/100 equals_lemma_4app_form=yes; spectral_rows=4fwd+4inv; pz_in_J=0]
+field=F65537 m=6 u=0 v=6 rho=2 s=0 stages=6 applications=1 batches=100 exact=yes controls_failed=n/a [full window; spectral_rows=0fwd+0inv; pz_in_J=0]
+field=F65537 m=6 u=0 v=6 rho=3 s=0 stages=6 applications=1 batches=100 exact=yes controls_failed=n/a [full window; spectral_rows=0fwd+0inv; pz_in_J=0]
+field=Q m=3 u=0 v=1 rho=2 s=4 stages=2 applications=2 batches=20 exact=yes controls_failed=yes [c1_wrong=20/20 c2_wrong=20/20; spectral_rows=8fwd+8inv; pz_in_J=0]
+field=Q m=3 u=0 v=1 rho=3 s=4 stages=3 applications=3 batches=20 exact=yes controls_failed=yes [c1_wrong=20/20 equals_lemma_4app_form=yes; spectral_rows=8fwd+8inv; pz_in_J=0]
+field=Q m=3 u=1 v=2 rho=2 s=2 stages=2 applications=2 batches=20 exact=yes controls_failed=yes [c1_wrong=20/20 c2_wrong=20/20; spectral_rows=4fwd+4inv; pz_in_J=0]
+field=Q m=3 u=1 v=2 rho=3 s=2 stages=3 applications=3 batches=20 exact=yes controls_failed=yes [c1_wrong=20/20 equals_lemma_4app_form=yes; spectral_rows=4fwd+4inv; pz_in_J=0]
+field=Q m=3 u=2 v=3 rho=2 s=4 stages=2 applications=2 batches=20 exact=yes controls_failed=yes [c1_wrong=20/20 c2_wrong=20/20; spectral_rows=8fwd+8inv; pz_in_J=0]
+field=Q m=3 u=2 v=3 rho=3 s=4 stages=3 applications=3 batches=20 exact=yes controls_failed=yes [c1_wrong=20/20 equals_lemma_4app_form=yes; spectral_rows=8fwd+8inv; pz_in_J=0]
+field=Q m=3 u=0 v=2 rho=2 s=1 stages=4 applications=2 batches=20 exact=yes controls_failed=yes [c1_wrong=20/20 c2_wrong=20/20; spectral_rows=2fwd+2inv; pz_in_J=0]
+field=Q m=3 u=0 v=2 rho=3 s=1 stages=6 applications=3 batches=20 exact=yes controls_failed=yes [c1_wrong=20/20 equals_lemma_4app_form=yes; spectral_rows=2fwd+2inv; pz_in_J=0]
+field=Q m=3 u=1 v=3 rho=2 s=1 stages=4 applications=2 batches=20 exact=yes controls_failed=yes [c1_wrong=20/20 c2_wrong=20/20; spectral_rows=2fwd+2inv; pz_in_J=0]
+field=Q m=3 u=1 v=3 rho=3 s=1 stages=6 applications=3 batches=20 exact=yes controls_failed=yes [c1_wrong=20/20 equals_lemma_4app_form=yes; spectral_rows=2fwd+2inv; pz_in_J=0]
+# extra p_i=z field=F65537 m=3 predictor=[0,1] J=outside[0,0] rho=2 s=7 pz_in_J=192 batches=100 exact=yes
+# extra p_i=z field=F65537 m=3 predictor=[0,1] J=outside[0,0] rho=3 s=7 pz_in_J=192 batches=100 exact=yes
+# extra p_i=z field=F65537 m=3 predictor=[1,2] J=outside[1,1] rho=2 s=5 pz_in_J=192 batches=100 exact=yes
+# extra p_i=z field=F65537 m=3 predictor=[1,2] J=outside[1,1] rho=3 s=5 pz_in_J=192 batches=100 exact=yes
+# extra p_i=z field=F65537 m=3 predictor=[2,3] J=outside[2,2] rho=2 s=5 pz_in_J=64 batches=100 exact=yes
+# extra p_i=z field=F65537 m=3 predictor=[2,3] J=outside[2,2] rho=3 s=5 pz_in_J=64 batches=100 exact=yes
+# extra p_i=z field=F65537 m=3 predictor=[0,2] J=outside[0,1] rho=2 s=4 pz_in_J=192 batches=100 exact=yes
+# extra p_i=z field=F65537 m=3 predictor=[0,2] J=outside[0,1] rho=3 s=4 pz_in_J=192 batches=100 exact=yes
+# extra p_i=z field=F65537 m=3 predictor=[1,3] J=outside[1,2] rho=2 s=2 pz_in_J=64 batches=100 exact=yes
+# extra p_i=z field=F65537 m=3 predictor=[1,3] J=outside[1,2] rho=3 s=2 pz_in_J=64 batches=100 exact=yes
+# extra p_i=z field=F65537 m=4 predictor=[0,1] J=outside[0,0] rho=2 s=15 pz_in_J=1024 batches=100 exact=yes
+# extra p_i=z field=F65537 m=4 predictor=[0,1] J=outside[0,0] rho=3 s=15 pz_in_J=1024 batches=100 exact=yes
+# extra p_i=z field=F65537 m=4 predictor=[1,2] J=outside[1,1] rho=2 s=12 pz_in_J=1536 batches=100 exact=yes
+# extra p_i=z field=F65537 m=4 predictor=[1,2] J=outside[1,1] rho=3 s=12 pz_in_J=1536 batches=100 exact=yes
+# extra p_i=z field=F65537 m=4 predictor=[2,3] J=outside[2,2] rho=2 s=10 pz_in_J=1024 batches=100 exact=yes
+# extra p_i=z field=F65537 m=4 predictor=[2,3] J=outside[2,2] rho=3 s=10 pz_in_J=1024 batches=100 exact=yes
+# extra p_i=z field=F65537 m=4 predictor=[3,4] J=outside[3,3] rho=2 s=12 pz_in_J=256 batches=100 exact=yes
+# extra p_i=z field=F65537 m=4 predictor=[3,4] J=outside[3,3] rho=3 s=12 pz_in_J=256 batches=100 exact=yes
+# extra p_i=z field=F65537 m=4 predictor=[0,2] J=outside[0,1] rho=2 s=11 pz_in_J=1536 batches=100 exact=yes
+# extra p_i=z field=F65537 m=4 predictor=[0,2] J=outside[0,1] rho=3 s=11 pz_in_J=1536 batches=100 exact=yes
+# extra p_i=z field=F65537 m=4 predictor=[1,3] J=outside[1,2] rho=2 s=6 pz_in_J=1024 batches=100 exact=yes
+# extra p_i=z field=F65537 m=4 predictor=[1,3] J=outside[1,2] rho=3 s=6 pz_in_J=1024 batches=100 exact=yes
+# extra p_i=z field=F65537 m=4 predictor=[2,4] J=outside[2,3] rho=2 s=6 pz_in_J=256 batches=100 exact=yes
+# extra p_i=z field=F65537 m=4 predictor=[2,4] J=outside[2,3] rho=3 s=6 pz_in_J=256 batches=100 exact=yes
+# extra p_i=z field=F65537 m=4 predictor=[0,3] J=outside[0,2] rho=2 s=5 pz_in_J=1024 batches=100 exact=yes
+# extra p_i=z field=F65537 m=4 predictor=[0,3] J=outside[0,2] rho=3 s=5 pz_in_J=1024 batches=100 exact=yes
+# extra p_i=z field=F65537 m=4 predictor=[1,4] J=outside[1,3] rho=2 s=2 pz_in_J=256 batches=100 exact=yes
+# extra p_i=z field=F65537 m=4 predictor=[1,4] J=outside[1,3] rho=3 s=2 pz_in_J=256 batches=100 exact=yes
+# summary: 60/60 runs pass (exact, controls fail where applicable); extra p_i=z checks 28/28 exact
+# wall 542.6 s, cpu 540.7 s, peak rss 1441 MiB

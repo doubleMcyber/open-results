@@ -1,0 +1,141 @@
+{
+ "cost_model": "secure multiplications (MulPub counted as one) per parity; openings listed",
+ "degree_interp_sign_and_mod2_equals_m_for_m_1_to_64_over_F_(2^61-1)": true,
+ "multilinear_degree_parity_equals_m_for_m_1_to_10": true,
+ "mod2_simulation": {
+  "1": {
+   "mismatches": 0,
+   "mul_per_run": 1.0,
+   "openings_per_run_incl_check": 2.0
+  },
+  "2": {
+   "mismatches": 0,
+   "mul_per_run": 1.0,
+   "openings_per_run_incl_check": 2.0
+  },
+  "3": {
+   "mismatches": 0,
+   "mul_per_run": 1.0,
+   "openings_per_run_incl_check": 2.0
+  },
+  "4": {
+   "mismatches": 0,
+   "mul_per_run": 1.0,
+   "openings_per_run_incl_check": 2.0
+  },
+  "5": {
+   "mismatches": 0,
+   "mul_per_run": 1.0,
+   "openings_per_run_incl_check": 2.0
+  },
+  "6": {
+   "mismatches": 0,
+   "mul_per_run": 1.0,
+   "openings_per_run_incl_check": 2.0
+  },
+  "7": {
+   "mismatches": 0,
+   "mul_per_run": 1.0,
+   "openings_per_run_incl_check": 2.0
+  },
+  "8": {
+   "mismatches": 0,
+   "mul_per_run": 1.0,
+   "openings_per_run_incl_check": 2.0
+  },
+  "9": {
+   "mismatches": 0,
+   "mul_per_run": 1.0,
+   "openings_per_run_incl_check": 2.0
+  },
+  "10": {
+   "mismatches": 0,
+   "mul_per_run": 1.0,
+   "openings_per_run_incl_check": 2.0
+  }
+ },
+ "rows": [
+  {
+   "m": 2,
+   "baseline_mults_total": 1,
+   "baseline_mults_online": 0,
+   "baseline_openings": 1,
+   "construction_min_mults": 1,
+   "construction_horner_full_window_mults": 2,
+   "construction_fewer": false
+  },
+  {
+   "m": 3,
+   "baseline_mults_total": 1,
+   "baseline_mults_online": 0,
+   "baseline_openings": 1,
+   "construction_min_mults": 2,
+   "construction_horner_full_window_mults": 3,
+   "construction_fewer": false
+  },
+  {
+   "m": 4,
+   "baseline_mults_total": 1,
+   "baseline_mults_online": 0,
+   "baseline_openings": 1,
+   "construction_min_mults": 2,
+   "construction_horner_full_window_mults": 4,
+   "construction_fewer": false
+  },
+  {
+   "m": 8,
+   "baseline_mults_total": 1,
+   "baseline_mults_online": 0,
+   "baseline_openings": 1,
+   "construction_min_mults": 3,
+   "construction_horner_full_window_mults": 8,
+   "construction_fewer": false
+  },
+  {
+   "m": 16,
+   "baseline_mults_total": 1,
+   "baseline_mults_online": 0,
+   "baseline_openings": 1,
+   "construction_min_mults": 4,
+   "construction_horner_full_window_mults": 16,
+   "construction_fewer": false
+  },
+  {
+   "m": 64,
+   "baseline_mults_total": 1,
+   "baseline_mults_online": 0,
+   "baseline_openings": 1,
+   "construction_min_mults": 6,
+   "construction_horner_full_window_mults": 64,
+   "construction_fewer": false
+  },
+  {
+   "m": 1024,
+   "baseline_mults_total": 1,
+   "baseline_mults_online": 0,
+   "baseline_openings": 1,
+   "construction_min_mults": 10,
+   "construction_horner_full_window_mults": 1024,
+   "construction_fewer": false
+  },
+  {
+   "m": 1048576,
+   "baseline_mults_total": 1,
+   "baseline_mults_online": 0,
+   "baseline_openings": 1,
+   "construction_min_mults": 20,
+   "construction_horner_full_window_mults": 1048576,
+   "construction_fewer": false
+  },
+  {
+   "m": 1099511627776,
+   "baseline_mults_total": 1,
+   "baseline_mults_online": 0,
+   "baseline_openings": 1,
+   "construction_min_mults": 40,
+   "construction_horner_full_window_mults": 1099511627776,
+   "construction_fewer": false
+  }
+ ],
+ "fhe_note": "with plaintext modulus 2 (binary FHE, or GF(2) sharing) parity is a sum: 0 multiplications for baseline and construction alike"
+}
