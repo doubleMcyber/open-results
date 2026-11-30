@@ -97,7 +97,15 @@ The challenge export was made twice, once on the cluster and once on a separate 
 
 ## Sandboxed rerun
 
-A sandboxed rerun on the published files is running (cluster job 2043214); this section will be updated with its verdict.
+The sandboxed rerun finished on 2026-11-30 and gave the expected verdicts: accepted, rejected, rejected.
+
+| Run | Comparator result | Verdict |
+|---|---|---|
+| published solution | "Lean default kernel accepts the solution", "Your solution is okay!", exit 0 | ACCEPTED |
+| one proof replaced by `sorry` | "Illegal axiom detected: 'sorryAx'", exit 1 | REJECTED |
+| target changed to `4 * 900281789` | "Challenge and solution theorem statement do not match: 'QC14.RouteA.liGroundEnergyTCost_lt_target'", exit 1 | REJECTED |
+
+Job 2043213 built the 810 THC modules inside the sandbox (exit 0, about 2 h 52 min). Job 2043214 ran on one node with Lean 4.35.0 and bubblewrap 0.9.0; the solution and challenge sources matched the build job's file list, and the challenge export had SHA-256 d466e3375214ec9668afc0f438315be8b2ba73621c3df511d02a345d4dd7b9bf. The accepted run took 18,627 s. One difference from a plain run: a small wrapper around bwrap adds LEAN_NUM_THREADS=2 inside the sandbox to fit the node's memory; it changes no file and no comparator argument.
 
 Job 2043214 starts after job 2043213, which builds the published solution tree inside the same sandbox arguments the comparator uses. Job 2043214 then runs `lake comparator` without `--inadvisably-no-sandbox` three times: on the published solution, on a copy with one proof replaced by `sorry`, and on a copy with the target changed to `4 * 900281789`. The expected verdicts are accepted, rejected and rejected.
 
