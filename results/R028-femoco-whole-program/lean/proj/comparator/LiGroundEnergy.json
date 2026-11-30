@@ -1,0 +1,21 @@
+{
+  "challenge_module": "THC.RouteA.LiGroundEnergySpec",
+  "solution_module": "THC.RouteA.LiGroundEnergySpec",
+  "theorem_names": [
+    "QC14.RouteA.liGroundEnergy_correctness",
+    "QC14.RouteA.liGroundEnergy_t_cost",
+    "QC14.RouteA.liGroundEnergyTCost_lt_target"
+  ],
+  "definition_names": [
+    "QC14.RouteA.liGroundEnergyAncillas",
+    "QC14.RouteA.liGroundEnergyProgram",
+    "QC14.RouteA.liGroundEnergyDecoder",
+    "QC14.RouteA.liGroundEnergyTCost"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "allow_disproofs": false
+}

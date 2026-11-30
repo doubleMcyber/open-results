@@ -1,0 +1,20 @@
+The Lean files in this folder are licensed under the Apache License, Version 2.0 (LICENSE in this
+folder), not under the MIT licence that covers the rest of this repository's code.
+
+Parts of this work are derived from Google DeepMind's formal-quantum-computation
+(https://github.com/google-deepmind/formal-quantum-computation), branch `discoveries`, commit
+a88de8ff65d78af564b2373088ca369dc95f6547, Copyright 2026 Google LLC, Apache License 2.0:
+
+- proj/THC/RouteA/LiGroundEnergySpec.lean and proj/THC/RouteA/Solution/LiGroundEnergy.lean are
+  adapted from QuantumComputationSpecs/Algorithms/P450GroundEnergy.lean. The definitions
+  PhaseDecoder, PhaseDecoder.energy and MeasuresLowEnergies are copied verbatim; the instance
+  section and the cost theorem are changed, as each file's header states.
+- proj/THC/RouteA/Engine/*.lean (26 files, not included here; regenerate them with
+  fetch_engine.py) are DeepMind's QuantumComputationDiscoveries/Algorithms/P450GroundEnergy/Solution
+  modules with the import paths renamed and a modification note added to the header.
+- Other files whose header reads "Copyright 2026 Google LLC" adapt code or statements from the same
+  repository; each header says what was changed.
+
+The DeepMind package itself (QuantumComputation, QuantumComputationSpecs,
+QuantumComputationDiscoveries) is not included. Fetch it at the commit above, as described in
+../VERIFY.md.

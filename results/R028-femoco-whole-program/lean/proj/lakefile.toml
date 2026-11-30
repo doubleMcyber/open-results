@@ -1,0 +1,29 @@
+name = "qc14thc"
+defaultTargets = ["THC"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+maxSynthPendingDepth = 3
+
+# Google DeepMind formal-quantum-computation, branch discoveries, commit a88de8f, cloned to ../disc
+# (QuantumComputation and QuantumComputationSpecs sources identical to main 489edc7).
+[[require]]
+name = "formal-quantum-computation"
+path = "../disc"
+
+# Baseline spec statements and proved solutions from the author's earlier work.
+[[lean_lib]]
+name = "QuantumSpecs"
+globs = ["QuantumSpecs.+"]
+[lean_lib.leanOptions]
+warn.sorry = false
+
+[[lean_lib]]
+name = "QuantumSolutions"
+globs = ["QuantumSolutions.+"]
+
+# The FeMoco proof.
+[[lean_lib]]
+name = "THC"
+globs = ["THC.+"]
