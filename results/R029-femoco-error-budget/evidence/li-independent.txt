@@ -1,0 +1,8 @@
+The Li walk passes D1 in the requested 74α/39β sector. Tightening the CC tolerances changed ΔE_corr by 0.000014 mHa. The tight result cleared the limit by 0.029388 mHa.
+
+Both ROHF references had 39 doubly occupied, 35 singly occupied and 2 empty orbitals. After UHF conversion, both gave the spin-pure value ⟨S²⟩ = 323.75. Their determinant overlap was 0.995749, consistent with the same high-spin configuration after orbital relaxation.
+
+Starting K from a one-electron guess gave +0.110549 mHa, within 0.000989 mHa of the H-density guess. All final SCF and UCCSD calculations converged. Both guesses passed D1.
+
+
+LI WALK: +0.111524 +0.111537 mHa; D1 at 1.2 mHa (<= 0.140925): PASS

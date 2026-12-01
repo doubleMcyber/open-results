@@ -1,0 +1,154 @@
+[
+  {
+    "path": "evidence/runs/li_h.json",
+    "source_path": "notes/p6_calc/runs/li_h.json",
+    "commit": "50eefc0",
+    "original_sha256": "6fb5a151465055fe5169633f931abef203c810f51994f12c409f2ca6f8744f4f",
+    "staged_sha256": "1401862382a85e2ddfcbb4d2961126f4c21e2a38577c6da14acb683630e00bb1",
+    "change": "sanitized excerpt or paths"
+  },
+  {
+    "path": "evidence/runs/li_tight.json",
+    "source_path": "notes/p6_calc/runs/li_tight.json",
+    "commit": "50eefc0",
+    "original_sha256": "f8d9dfe9f39c0e4dc0a119d493bcfdc9183825bdd9e8707bb2e85997750563fb",
+    "staged_sha256": "b366e26c41ee5432f0982b8f59fb1be29ef7d788e93ccc0171e1d4fafd6c2806",
+    "change": "sanitized excerpt or paths"
+  },
+  {
+    "path": "evidence/runs/li_walk.json",
+    "source_path": "notes/p6_calc/runs/li_walk.json",
+    "commit": "50eefc0",
+    "original_sha256": "bed11f7506c60de8ed2f5658555235185b3078ff230aa57e124c0cde31499ae9",
+    "staged_sha256": "072fa7ef8826857e1fd0e09c14a9ab7c69a58005394cc30634e131c776b81624",
+    "change": "sanitized excerpt or paths"
+  },
+  {
+    "path": "evidence/runs/li_walk_1e.json",
+    "source_path": "notes/p6_calc/runs/li_walk_1e.json",
+    "commit": "50eefc0",
+    "original_sha256": "07791f44757c4f43182d3a95e6847c62aed170fb1dd1f02beb48cdebd6cab4c7",
+    "staged_sha256": "0dad35c226dfe4417342d40c1d3030f2604574baa285a0f7daf4754cbd293043",
+    "change": "sanitized excerpt or paths"
+  },
+  {
+    "path": "evidence/runs/li_walk_tight.json",
+    "source_path": "notes/p6_calc/runs/li_walk_tight.json",
+    "commit": "50eefc0",
+    "original_sha256": "bfc14ff5ac629656a363b56b3d839ab42f9a2193c4459156ae9234b2f1bd20bd",
+    "staged_sha256": "f45c22ed5021abb164bc3c8417a07a91fa2487efa94ba30bdc22d075a52ea0a1",
+    "change": "sanitized excerpt or paths"
+  },
+  {
+    "path": "evidence/runs/reiher_h.json",
+    "source_path": "notes/p6_calc/runs/reiher_h.json",
+    "commit": "50eefc0",
+    "original_sha256": "5554cb35763a8d862c829ba036c2f22234e2d62d458ad8c400eb588eb96a15bf",
+    "staged_sha256": "222ea6fefbed66f457c980128de43c5e9d838129d13d565c9537853e7a1ae188",
+    "change": "sanitized excerpt or paths"
+  },
+  {
+    "path": "evidence/runs/reiher_tight.json",
+    "source_path": "notes/p6_calc/runs/reiher_tight.json",
+    "commit": "50eefc0",
+    "original_sha256": "37108bca146dcc7bc3e8d0352ebf9fa2cf4f9020c06a4a67757f913808e2062a",
+    "staged_sha256": "9a5c5793fe0d7f97669370b1197ce9f16c6b4a39b124302e5ea48c51102e2c94",
+    "change": "sanitized excerpt or paths"
+  },
+  {
+    "path": "evidence/runs/reiher_walk.json",
+    "source_path": "notes/p6_calc/runs/reiher_walk.json",
+    "commit": "50eefc0",
+    "original_sha256": "b3e0357fc3a8594ad279e96099b66cf7e3b7d2977ef0ecd5bcc0cae4793394e4",
+    "staged_sha256": "9dcad9ce788d99cdd8b4b20edbfeffb4741deb244541e1fb22abb507b1301147",
+    "change": "sanitized excerpt or paths"
+  },
+  {
+    "path": "evidence/ccsdt_check.py",
+    "source_path": "notes/p6_calc/ccsdt_check.py",
+    "commit": "50eefc0",
+    "original_sha256": "f914053063315f1f4ee234f23dbb4abdbb363d60bd5c2852f51cd11e8f964aac",
+    "staged_sha256": "f914053063315f1f4ee234f23dbb4abdbb363d60bd5c2852f51cd11e8f964aac",
+    "change": "none"
+  },
+  {
+    "path": "evidence/arithmetic-original.txt",
+    "source_path": "workers_codex/p6_claim_read/arithmetic.txt",
+    "commit": "50eefc0",
+    "original_sha256": "08b3ce624526dd1e6342fd3766e904aef90b579f7ec290aa204c32514423578b",
+    "staged_sha256": "08b3ce624526dd1e6342fd3766e904aef90b579f7ec290aa204c32514423578b",
+    "change": "none"
+  },
+  {
+    "path": "evidence/ROBUST.md",
+    "source_path": "notes/p7b_calc/ROBUST.md",
+    "commit": null,
+    "original_sha256": "d75bb16978893efc69523cb86bdd2665400f78200b69ace3e642169c89b9b6ab",
+    "staged_sha256": "d75bb16978893efc69523cb86bdd2665400f78200b69ace3e642169c89b9b6ab",
+    "change": "none"
+  },
+  {
+    "path": "evidence/li-independent.txt",
+    "source_path": "workers_codex/p6_li_walk/final.md",
+    "commit": null,
+    "original_sha256": "4fcc2136fb7dce8a9a4cd909d431354d70947e33c11247a45f81b8d0fe893ee7",
+    "staged_sha256": "3d26b44f34a4d855ef1c14271832c338698c09a5e541faeb26ed3fb70c9cb632",
+    "change": "sanitized excerpt or paths"
+  },
+  {
+    "path": "evidence/logs/cmp_pos_2028834.excerpt.txt",
+    "source_path": "logs/cluster/cmp_pos_2028834.log",
+    "commit": null,
+    "original_sha256": "83e9d1e1569a7d0d6532c2eaf3d0bfb9a10d8fb9e66a68cd988ddc61d4b1e495",
+    "staged_sha256": "80b38782f9c05663e8efb34dd40e1e3b1f7458fdb617c69023128633e9c5bb6d",
+    "change": "sanitized excerpt or paths"
+  },
+  {
+    "path": "evidence/logs/cmp_negH_2028834.excerpt.txt",
+    "source_path": "logs/cluster/cmp_negH_2028834.log",
+    "commit": null,
+    "original_sha256": "aa728e1fd9537857e452ef71aa5c88438f4f35b614648d5f152071b4fe8872b8",
+    "staged_sha256": "2df3557f4d46b12d1e6120b7268581adc709adf80518f24abb3956321f77516f",
+    "change": "sanitized excerpt or paths"
+  },
+  {
+    "path": "evidence/logs/cmp_negT_2028834.excerpt.txt",
+    "source_path": "logs/cluster/cmp_negT_2028834.log",
+    "commit": null,
+    "original_sha256": "42f7430771c3723563019db7845ece8dc6fd551d7de3241b45d22c0e2940eb63",
+    "staged_sha256": "4c4cce00c29058230646bfae90ba0d4e6e30bbc6ebfaab65a1ddeaf2e687b45f",
+    "change": "sanitized excerpt or paths"
+  },
+  {
+    "path": "evidence/logs/job_2028834.excerpt.txt",
+    "source_path": "logs/cluster/sp-qc14-sa-2028834.log",
+    "commit": null,
+    "original_sha256": "9c528def891f271ea58899c8e5b1a4ab3051dfd219e0a0b73a9c9ce73d8f96c3",
+    "staged_sha256": "3d9160588920ac1acaf601cb67a80d1cc5b1f4b99417079b2aa30fd5c01310d3",
+    "change": "sanitized excerpt or paths"
+  },
+  {
+    "path": "evidence/logs/mac-comparator.excerpt.txt",
+    "source_path": "logs/p6cmp_1126_2119.log",
+    "commit": null,
+    "original_sha256": "b8167932c289812fe7e248aefe653e664944b582540864d057278302cc5d72cf",
+    "staged_sha256": "7797228b578053d1021d8a273491c74425cc61576ad3eddeea6471c47256a565",
+    "change": "sanitized excerpt or paths"
+  },
+  {
+    "path": "evidence/logs/axioms.excerpt.txt",
+    "source_path": "logs/p6sa_ax_1126_2114.log",
+    "commit": null,
+    "original_sha256": "df506d6285d8dbf128be5436656185d28b9c8d95ea0f5bbc95aa89f19f6b0b8b",
+    "staged_sha256": "f7eda3efef9b5dbd97d7f76b96382c565673e2c2e03f639339e95c1affa0e556",
+    "change": "sanitized excerpt or paths"
+  },
+  {
+    "path": "evidence/job-2028834-lean-original.sha256",
+    "source_path": "work/e2stage_v17/bundle_v17.sha256",
+    "commit": null,
+    "original_sha256": "7abb8c160e154b8c7af44cd429bdd267dc1500dfbb1fccd205cf585734932702",
+    "staged_sha256": "d05808cb335ba5012a99a235512de6fe158f0c712ca70317f22d8a3c622724da",
+    "change": "84 local Lean rows only, paths relabelled; checked against Git e1727d1 and retained stage"
+  }
+]

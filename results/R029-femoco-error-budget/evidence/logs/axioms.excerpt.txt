@@ -1,0 +1,8 @@
+info: THC/Debug/P6TmpAx.lean:3:0: 'QC14.CoreSA.sa_walk_sq_eigen' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: THC/Debug/P6TmpAx.lean:4:0: 'QC14.CoreSA.sa_energy_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: THC/Debug/P6TmpAx.lean:5:0: 'QC14.CoreSA.sa_energy_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: THC/Debug/P6TmpAx.lean:6:0: 'QC14.CoreSA.li_calls_baseline' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: THC/Debug/P6TmpAx.lean:7:0: 'QC14.CoreSA.reiher_calls_baseline' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: THC/Debug/P6TmpAx.lean:8:0: 'QC14.CoreSA.li_calls_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: THC/Debug/P6TmpAx.lean:9:0: 'QC14.CoreSA.reiher_calls_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: THC/Debug/P6TmpAx.lean:10:0: 'QC14.CoreSA.second_order_small' depends on axioms: [propext, Classical.choice, Quot.sound]

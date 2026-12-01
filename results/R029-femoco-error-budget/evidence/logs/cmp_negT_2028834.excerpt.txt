@@ -1,0 +1,6 @@
+solution file SpectrumAmp_negstmt.lean sha256 8e18b7543844c2b164f662b14485faee34c7b26db3bc68f0880e8b0f905bf5f5
+challenge sha256 25a69ef9421bdfdad29829f768e64e72133b5a1c4e9468ac0e6c19180376421a config sha256 4dddbddc0ce47a1a4f0768b991a972eaa3cd94f5f71ae30f0e5bfd35ec740493
+sandbox self-test ok
+error: Challenge and solution theorem statement do not match: 'QC14.CoreSA.li_calls_below'
+comparator exit 1 wall 88 s end 2026-11-26T21:41:09-08:00
+bwrap command lines sampled: 10

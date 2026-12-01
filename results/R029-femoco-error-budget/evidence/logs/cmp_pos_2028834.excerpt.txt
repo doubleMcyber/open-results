@@ -1,0 +1,8 @@
+solution file SpectrumAmp_solution.lean sha256 26b843b4655fd76e6408dba6b9d93985f2d4c18f072f6c147f5dd822dfa66d7d
+challenge sha256 25a69ef9421bdfdad29829f768e64e72133b5a1c4e9468ac0e6c19180376421a config sha256 4dddbddc0ce47a1a4f0768b991a972eaa3cd94f5f71ae30f0e5bfd35ec740493
+sandbox self-test ok
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!
+comparator exit 0 wall 154 s end 2026-11-26T21:38:12-08:00
+bwrap command lines sampled: 12

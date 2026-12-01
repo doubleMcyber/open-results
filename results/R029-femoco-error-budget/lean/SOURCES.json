@@ -1,0 +1,734 @@
+{
+  "revision": "e1727d1fa82cd661508ff62a8db67e6472922a23",
+  "external_imports": [
+    "Mathlib.Analysis.Matrix.Spectrum",
+    "Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds",
+    "Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse",
+    "Mathlib.Data.Finset.Sort",
+    "Mathlib.Data.Nat.ModEq",
+    "Mathlib.Order.Interval.Finset.Fin",
+    "Mathlib.Order.Preorder.Finite",
+    "Mathlib.Tactic.DefEqTransformations",
+    "QuantumComputation.Circuits.DynamicCircuit",
+    "QuantumComputation.Circuits.ResourceCounting",
+    "QuantumComputation.Maths.Basis",
+    "QuantumComputation.QuantumHoareLogic.CleanAncilla",
+    "QuantumComputation.Registers.Embed",
+    "QuantumComputationDiscoveries.Primitives.Arcsin.Solution.EqualTableAdd",
+    "QuantumComputationSpecs.Primitives.THCFactorization"
+  ],
+  "files": [
+    {
+      "path": "lean/proj/QuantumSolutions/Arithmetic/ControlledAddConstant.lean",
+      "source_path": "lean/QuantumSolutions/Arithmetic/ControlledAddConstant.lean",
+      "commit": "e1727d1",
+      "original_sha256": "2374bf54c5fde00d0939f971e4a008f539aee68a4b19abe6593edc25993d8170",
+      "staged_sha256": "e629f109034e44fe70e413f35bd8e58f70a74be3395b6afec6db8a9212d53418",
+      "change": "comments only"
+    },
+    {
+      "path": "lean/proj/QuantumSolutions/BlockEncoding/PreparePauliLCU.lean",
+      "source_path": "lean/QuantumSolutions/BlockEncoding/PreparePauliLCU.lean",
+      "commit": "e1727d1",
+      "original_sha256": "b85ab253c742f09b69b2c2da36a5dc947303e852351c85803cf9f0bbb562c570",
+      "staged_sha256": "977c47bb3e5fc7801fa3cb8db0753cb5fe561862c1436696e684c5fa2ffc0589",
+      "change": "comments only"
+    },
+    {
+      "path": "lean/proj/QuantumSolutions/Lookup/TableLookup.lean",
+      "source_path": "lean/QuantumSolutions/Lookup/TableLookup.lean",
+      "commit": "e1727d1",
+      "original_sha256": "d82506e697f5fdfb2bee05d7a3eb30947b32930ca8c5c759d5dd3eac6a10662f",
+      "staged_sha256": "c646e092a4c95a05d2f74628f7d651388d788b812d98b088583a73d9c21e6bbb",
+      "change": "comments only"
+    },
+    {
+      "path": "lean/proj/QuantumSpecs/BlockEncoding/QubitizedWalk.lean",
+      "source_path": "lean/QuantumSpecs/BlockEncoding/QubitizedWalk.lean",
+      "commit": "e1727d1",
+      "original_sha256": "f6a68d438e100316f248ba3ba9648d856adcb8f653cf21eb7f699afd7bf6e86a",
+      "staged_sha256": "a8c94af428c238f51de4227818f2b7dbb9cd7107e65a8edd3ddbbab0f6dcd443",
+      "change": "comments only"
+    },
+    {
+      "path": "lean/proj/THC/AliasCircuit.lean",
+      "source_path": "lean/THC/AliasCircuit.lean",
+      "commit": "e1727d1",
+      "original_sha256": "cf4635d05364bb7dd53b04b8e27a1343d72a11f9905acba4bcac38f6f53fcb8f",
+      "staged_sha256": "26e8294e28205f0b23d55e7ce44c9a8428a50273742b454b420aa43dab5df25a",
+      "change": "comments only"
+    },
+    {
+      "path": "lean/proj/THC/AliasCircuitM.lean",
+      "source_path": "lean/THC/AliasCircuitM.lean",
+      "commit": "e1727d1",
+      "original_sha256": "772716ab97898a4319ee9e02ad6c281188d0a1b491134b5a77db270c452f4e67",
+      "staged_sha256": "772716ab97898a4319ee9e02ad6c281188d0a1b491134b5a77db270c452f4e67",
+      "change": "none"
+    },
+    {
+      "path": "lean/proj/THC/AliasCircuitS.lean",
+      "source_path": "lean/THC/AliasCircuitS.lean",
+      "commit": "e1727d1",
+      "original_sha256": "b499e4c928e3d3ca0ffb6422e6aaa564e87e0a0f1185bc116ee004e69655e76f",
+      "staged_sha256": "fa534ee7fcfd543d104a727a939a79153c70b013fe09da46473f34427d087e71",
+      "change": "comments only"
+    },
+    {
+      "path": "lean/proj/THC/AliasProgram.lean",
+      "source_path": "lean/THC/AliasProgram.lean",
+      "commit": "e1727d1",
+      "original_sha256": "1e14aca28c19a72530b5ca8d40912688a786618a35ba16a8d4118feb1ccd96a5",
+      "staged_sha256": "dc890685846534f2d0019f12a8993b70d73e6af9221c2f621186e4509fea868c",
+      "change": "comments only"
+    },
+    {
+      "path": "lean/proj/THC/AliasTable.lean",
+      "source_path": "lean/THC/AliasTable.lean",
+      "commit": "e1727d1",
+      "original_sha256": "38a602b60506a20ab5f44617a53b39a3e29df6ad404403687036421bd97a150a",
+      "staged_sha256": "055e2f7a78a56422935b9d9fd23682efab820c6c64f99d115d935a7f6867b182",
+      "change": "comments only"
+    },
+    {
+      "path": "lean/proj/THC/AssemblyB.lean",
+      "source_path": "lean/THC/AssemblyB.lean",
+      "commit": "e1727d1",
+      "original_sha256": "41f5fc6b9bca9b68f1c46d75f672c596c52aa8efec75afbbe8c852b0139a0fec",
+      "staged_sha256": "70977f519ee5a19db976d3ee5d9b460a4ac3f3399ec9a8bbf3f96f743ad1bd06",
+      "change": "comments only"
+    },
+    {
+      "path": "lean/proj/THC/AssemblyC.lean",
+      "source_path": "lean/THC/AssemblyC.lean",
+      "commit": "e1727d1",
+      "original_sha256": "5aa07265f002109f16cd5c4a3e614ab88fdc354b84cdeda7c14ceed25925903d",
+      "staged_sha256": "5a9c6a95991d48cb3aa999387d2fb31ade092e7796be01805a9f728f13d7da91",
+      "change": "comments only"
+    },
+    {
+      "path": "lean/proj/THC/AssemblyCG.lean",
+      "source_path": "lean/THC/AssemblyCG.lean",
+      "commit": "e1727d1",
+      "original_sha256": "6a6e055fb080f1d1d1e546c7fcf8941c1682494f507fdda4f81a264757ea0bce",
+      "staged_sha256": "c72239ebb4ef3baa7f4eba2fcaa062e18e3f53f7a166a2210cf4033a404c1ad4",
+      "change": "comments only"
+    },
+    {
+      "path": "lean/proj/THC/AssemblyG.lean",
+      "source_path": "lean/THC/AssemblyG.lean",
+      "commit": "e1727d1",
+      "original_sha256": "15c2aa37129bf0b1b28f8b30531c6907af1a5e5dba919f00be038e017ab20992",
+      "staged_sha256": "62c573cf234a8f84e0febde564cbf67dd38bc717ca3d75b19434fe15ea886fb6",
+      "change": "comments only"
+    },
+    {
+      "path": "lean/proj/THC/AssemblyH.lean",
+      "source_path": "lean/THC/AssemblyH.lean",
+      "commit": "e1727d1",
+      "original_sha256": "eb80d0b1fcaaf73806a0706b78a17ce120fbf509bb73b129ef9c34c9fc63cdc6",
+      "staged_sha256": "fb5ec67403597794cd7be75c40eaf1ea9ca2fb5bb6bd64b3d2cf2aec32cc16ed",
+      "change": "comments only"
+    },
+    {
+      "path": "lean/proj/THC/AssemblyP.lean",
+      "source_path": "lean/THC/AssemblyP.lean",
+      "commit": "e1727d1",
+      "original_sha256": "da62bd305ca8ba1ed43107797527a89287d0e98ec5c052b7002a556b2615d3f5",
+      "staged_sha256": "f1d687c2e5bf3d0569a18cf5b3224201f85c20a7883347d1c73da4993dc7b310",
+      "change": "comments only"
+    },
+    {
+      "path": "lean/proj/THC/AssemblyW.lean",
+      "source_path": "lean/THC/AssemblyW.lean",
+      "commit": "e1727d1",
+      "original_sha256": "0007f4ed5a1e2d8b8247d2a1f980a95220d685a685fa979b9dfe2014ebad8fe8",
+      "staged_sha256": "fdd24fe7d0b51cfff1a87012191d8a622f355895d65ad79e41a9da210f229ed2",
+      "change": "comments only"
+    },
+    {
+      "path": "lean/proj/THC/BlockCircuit.lean",
+      "source_path": "lean/THC/BlockCircuit.lean",
+      "commit": "e1727d1",
+      "original_sha256": "82b06b82ac209637f81f0fa9aa24b94888faa31a440a3967584e80889a40fad1",
+      "staged_sha256": "d6417f8f234fd0caaa1b8a1f2bf14ddafd72a339d7ccc81a4dcead56e0fa8b02",
+      "change": "comments only"
+    },
+    {
+      "path": "lean/proj/THC/BlockLCU.lean",
+      "source_path": "lean/THC/BlockLCU.lean",
+      "commit": "e1727d1",
+      "original_sha256": "44545c8e829db6fe6ba2d95acf82b2461698cce45901fef33eea59896630145f",
+      "staged_sha256": "9650c061c89b2145f9ceecd2e3daa5fb558f7f049d9a774dbf090e8540842bdc",
+      "change": "comments only"
+    },
+    {
+      "path": "lean/proj/THC/CatalystZero.lean",
+      "source_path": "lean/THC/CatalystZero.lean",
+      "commit": "e1727d1",
+      "original_sha256": "cc7e3a8a3f483350e1740ad6d3b14af56ee7f0a29f70f6ca17cd1aba1e2f4b32",
+      "staged_sha256": "91ec723354468b18d8117bba8a0f71a74e9fc63ffa5c4691a0bbd771f5b59263",
+      "change": "comments only"
+    },
+    {
+      "path": "lean/proj/THC/Catalytic.lean",
+      "source_path": "lean/THC/Catalytic.lean",
+      "commit": "e1727d1",
+      "original_sha256": "5e5493438c3b27b37a73f4423bbf1ce1c379c4b715d55eebfeeb03cb3575c01b",
+      "staged_sha256": "ae3673a248b02a500c06194807c3a8950aef580f13ac685311496ff4402e6ef4",
+      "change": "comments only"
+    },
+    {
+      "path": "lean/proj/THC/Challenge/SpectrumAmp.lean",
+      "source_path": "lean/THC/Challenge/SpectrumAmp.lean",
+      "commit": "e1727d1",
+      "original_sha256": "25a69ef9421bdfdad29829f768e64e72133b5a1c4e9468ac0e6c19180376421a",
+      "staged_sha256": "cd6dc8501c4532fa4be9766876c8f4441ad4b5cacf9b1731fb40bfbc832384cf",
+      "change": "comments only"
+    },
+    {
+      "path": "lean/proj/THC/Codex/SpatialAlias.lean",
+      "source_path": "lean/THC/Codex/SpatialAlias.lean",
+      "commit": "e1727d1",
+      "original_sha256": "88e7ade8e703d414548abd491a0801f334c6d53bfd61bbb89c0ed98095cbe778",
+      "staged_sha256": "eb445eaad21cde90e89a5c8bfa5fe3d9845cf7320ac30988cbca83d6af159575",
+      "change": "comments only"
+    },
+    {
+      "path": "lean/proj/THC/CompactWord.lean",
+      "source_path": "lean/THC/CompactWord.lean",
+      "commit": "e1727d1",
+      "original_sha256": "18bc619b4b342ff9e34a1e0bf56d3a53a8fcab4a8f66dfb4379db178e15a7a9d",
+      "staged_sha256": "979789116179e609383da6169cb01464343bef4bb16acd8e03ddc79fd57c4cb0",
+      "change": "comments only"
+    },
+    {
+      "path": "lean/proj/THC/Core/Energy.lean",
+      "source_path": "lean/THC/Core/Energy.lean",
+      "commit": "e1727d1",
+      "original_sha256": "46bb7968dc1498ef03ba944cfae292cd4903e4d8f042a07b98936fb240d145cf",
+      "staged_sha256": "b88708297d2b4b6be9a9007f944fe60dea4515da41d34f9e0c5bffd92b5b32d6",
+      "change": "comments only"
+    },
+    {
+      "path": "lean/proj/THC/Core/SpectrumAmp.lean",
+      "source_path": "lean/THC/Core/SpectrumAmp.lean",
+      "commit": "e1727d1",
+      "original_sha256": "26b843b4655fd76e6408dba6b9d93985f2d4c18f072f6c147f5dd822dfa66d7d",
+      "staged_sha256": "109665e0b005ea20bb951b49d09a5dee26c3c213f4a1c5935d6f516ad62ffa4e",
+      "change": "comments only"
+    },
+    {
+      "path": "lean/proj/THC/Core/Walk.lean",
+      "source_path": "lean/THC/Core/Walk.lean",
+      "commit": "e1727d1",
+      "original_sha256": "07b2d7720d130ea0a50b3b2e167601d610b0f8f9b880e91430ce0f46deb6607a",
+      "staged_sha256": "f858fd9659f55ff90e432d839f3f2706bad67cc287a775bc44e0905718aea16a",
+      "change": "comments only"
+    },
+    {
+      "path": "lean/proj/THC/DecodeC.lean",
+      "source_path": "lean/THC/DecodeC.lean",
+      "commit": "e1727d1",
+      "original_sha256": "4bf6647aa1ef4c487aa64fdc1a6861438626f0498b795322e3c1f6e3efbb7789",
+      "staged_sha256": "5a4ea97ceeba4ca60c6750be294f408576ce49cf1d950e4bb2cdc9299bb639d3",
+      "change": "comments only"
+    },
+    {
+      "path": "lean/proj/THC/DecodeCS.lean",
+      "source_path": "lean/THC/DecodeCS.lean",
+      "commit": "e1727d1",
+      "original_sha256": "a9983a63a2e56aa97cbd6b45539ad708f3415345f2aa041ea0fae81c7e683aa6",
+      "staged_sha256": "438cdf1221be1161cd38ccb251e1d4593bc025d709fc2cc2b1dcb101199efb6f",
+      "change": "comments only"
+    },
+    {
+      "path": "lean/proj/THC/DecodeM.lean",
+      "source_path": "lean/THC/DecodeM.lean",
+      "commit": "e1727d1",
+      "original_sha256": "b93c6f2b6ec14801969278d36aba98d1151a67ce24d1a1d7bee68547d129432d",
+      "staged_sha256": "a863f6130d44f95eb16af01e9da99cc05bdd703a5d1c7f92a7b766915cd27b74",
+      "change": "comments only"
+    },
+    {
+      "path": "lean/proj/THC/GivensCascade.lean",
+      "source_path": "lean/THC/GivensCascade.lean",
+      "commit": "e1727d1",
+      "original_sha256": "b9f007492a6229c440ce035dfc9958b03fcb4733e5b754a23800555128e870f5",
+      "staged_sha256": "f8de3f914feb44dda7a59c89b1a229a7dad82a056c3aca1fd1b6ea10e7522785",
+      "change": "comments only"
+    },
+    {
+      "path": "lean/proj/THC/GivensPlane.lean",
+      "source_path": "lean/THC/GivensPlane.lean",
+      "commit": "e1727d1",
+      "original_sha256": "11d9c18b7fec068bea2df743923163980e5d3e08a0d5549b94d75f2e4fc09366",
+      "staged_sha256": "5c378ee14330af33f2eaab505d5b8f0990a9978cbd1555842c52569727aacc35",
+      "change": "comments only"
+    },
+    {
+      "path": "lean/proj/THC/JWPauli.lean",
+      "source_path": "lean/THC/JWPauli.lean",
+      "commit": "e1727d1",
+      "original_sha256": "65bc5a866b0991b7e287897423de2a96e43a467bb8da3b8c158ce9589ba29c62",
+      "staged_sha256": "dc6f40d296f3429a130352d4f121dfc3983db74ba1aff220c4b1ca9f650821ed",
+      "change": "comments only"
+    },
+    {
+      "path": "lean/proj/THC/LiveCG.lean",
+      "source_path": "lean/THC/LiveCG.lean",
+      "commit": "e1727d1",
+      "original_sha256": "c1455e28e65d6aaf0e5189ea59f70afeb1097b15d37e4fe13951370faa3f2614",
+      "staged_sha256": "d4b52e858fc19ba62a321a6e41026c3c57516593d9a464b71d97e3f79c678e94",
+      "change": "comments only"
+    },
+    {
+      "path": "lean/proj/THC/LookupKraus.lean",
+      "source_path": "lean/THC/LookupKraus.lean",
+      "commit": "e1727d1",
+      "original_sha256": "58153be3c4361d723ece760eb51cf9babf3a61771b49ebb1a0d209b4f1f103e0",
+      "staged_sha256": "58153be3c4361d723ece760eb51cf9babf3a61771b49ebb1a0d209b4f1f103e0",
+      "change": "none"
+    },
+    {
+      "path": "lean/proj/THC/M0Assembly.lean",
+      "source_path": "lean/THC/M0Assembly.lean",
+      "commit": "e1727d1",
+      "original_sha256": "01164f23c2ad76fc65081be30584563dd358d058105f0f16fec3dc300972dcea",
+      "staged_sha256": "b8d611f52a9bee4e5381bffe56b46e970d41db98c7fce3a1f26b6313fd02c6df",
+      "change": "comments only"
+    },
+    {
+      "path": "lean/proj/THC/M0Heff.lean",
+      "source_path": "lean/THC/M0Heff.lean",
+      "commit": "e1727d1",
+      "original_sha256": "8d82e0c8724319256cc23d5da7075c9e02772ab099d59ab82adf48000adb9789",
+      "staged_sha256": "b46181ca6c29d12d93c1c0365368b6e6582a76d5fe5b6d4be5da8fc63ed0057e",
+      "change": "comments only"
+    },
+    {
+      "path": "lean/proj/THC/OneBodyRank.lean",
+      "source_path": "lean/THC/OneBodyRank.lean",
+      "commit": "e1727d1",
+      "original_sha256": "f26d8ac0104d231ea62e1585a838b437b88f878714ebf57ca9dd3b2b8e986204",
+      "staged_sha256": "ae1e4de1468d2288020edba4651c31ce6875e4228f0672f23ffa8e742a2af71d",
+      "change": "comments only"
+    },
+    {
+      "path": "lean/proj/THC/PairBlock.lean",
+      "source_path": "lean/THC/PairBlock.lean",
+      "commit": "e1727d1",
+      "original_sha256": "bb2a710db0be2e00327e452250b892a29afaf3f301d358c2ed5b3dbca5ea64fa",
+      "staged_sha256": "33e6196721ce467415b071778ebad07480abac42da48a8134d41c535fc7a93f6",
+      "change": "comments only"
+    },
+    {
+      "path": "lean/proj/THC/PairPrep.lean",
+      "source_path": "lean/THC/PairPrep.lean",
+      "commit": "e1727d1",
+      "original_sha256": "cea42a46d80233ed807a1055419a9122ffe150f31498ec2e83a343d1b2b04fcd",
+      "staged_sha256": "e8d689fd555c25399b368288d7ef005356333e3351b88e10f692e3f19a1dbc70",
+      "change": "comments only"
+    },
+    {
+      "path": "lean/proj/THC/PairProgram.lean",
+      "source_path": "lean/THC/PairProgram.lean",
+      "commit": "e1727d1",
+      "original_sha256": "aa9179658c3501b3ce627bc780a582a45e1e5abe7e3292e555b5bea7d0a29f41",
+      "staged_sha256": "48f599a26c7a851cab4f67417c3f19a6b54ed249ee857ead00b1496d576cefe5",
+      "change": "comments only"
+    },
+    {
+      "path": "lean/proj/THC/PairProgramCG.lean",
+      "source_path": "lean/THC/PairProgramCG.lean",
+      "commit": "e1727d1",
+      "original_sha256": "dfc547af6be8139e76363222b8d01b52f11d1a0c80dc3145cd49c3b30b742db0",
+      "staged_sha256": "cf608481470b820e2aa834b8a072fc0172a6c9500366db68cb3141694cb0a5fa",
+      "change": "comments only"
+    },
+    {
+      "path": "lean/proj/THC/PairProgramH.lean",
+      "source_path": "lean/THC/PairProgramH.lean",
+      "commit": "e1727d1",
+      "original_sha256": "f74f31cd8e2a34d3d6a38d745d25e34e3d57a3aae5a7cf8d1cad03797d7c0ee6",
+      "staged_sha256": "d50e35e727959666c0d648a7ea6cd28154786e918664d00de2cc1627a3554364",
+      "change": "comments only"
+    },
+    {
+      "path": "lean/proj/THC/PairProgramLR.lean",
+      "source_path": "lean/THC/PairProgramLR.lean",
+      "commit": "e1727d1",
+      "original_sha256": "7316b3eac791924419f7193e0229460ee7adb9bee6aecbed6979d5036eda1be8",
+      "staged_sha256": "7316b3eac791924419f7193e0229460ee7adb9bee6aecbed6979d5036eda1be8",
+      "change": "none"
+    },
+    {
+      "path": "lean/proj/THC/PairProgramM.lean",
+      "source_path": "lean/THC/PairProgramM.lean",
+      "commit": "e1727d1",
+      "original_sha256": "db9e91c844238e1a3ee21b935d2729d33f29afae6364ce55ddaafbbf3053bd6b",
+      "staged_sha256": "db9e91c844238e1a3ee21b935d2729d33f29afae6364ce55ddaafbbf3053bd6b",
+      "change": "none"
+    },
+    {
+      "path": "lean/proj/THC/PairProgramP.lean",
+      "source_path": "lean/THC/PairProgramP.lean",
+      "commit": "e1727d1",
+      "original_sha256": "61a709cceb13f13aa8cf60a30f9b18bd52d21be218a48d98d7051b62eda79316",
+      "staged_sha256": "b1397a9d8466f45be837683740de5011fdb07158d3e2872cb37392a75fa51983",
+      "change": "comments only"
+    },
+    {
+      "path": "lean/proj/THC/PairProgramQ.lean",
+      "source_path": "lean/THC/PairProgramQ.lean",
+      "commit": "e1727d1",
+      "original_sha256": "a496d18f8c1c01867b53a76bf88a57c8c6123e6baf4503f5eb64c321d8d8ab6f",
+      "staged_sha256": "1f4522c30497f63fb2fc7580e788d180fdbfd670b10b99ac6f10efc6eb9f3cd4",
+      "change": "comments only"
+    },
+    {
+      "path": "lean/proj/THC/PairProgramS.lean",
+      "source_path": "lean/THC/PairProgramS.lean",
+      "commit": "e1727d1",
+      "original_sha256": "254b362fd3432d291bf3bf04194dd80a673fbd7835aba6157c823244a3ef8245",
+      "staged_sha256": "6b6d6a710457f4d5b1ef053e2849af19123b59cb119fc5fb3d4583ec440442cd",
+      "change": "comments only"
+    },
+    {
+      "path": "lean/proj/THC/PairProgramT.lean",
+      "source_path": "lean/THC/PairProgramT.lean",
+      "commit": "e1727d1",
+      "original_sha256": "49016c92cdf86aaf67c7e7018ee13c1f1228f42b2ab2c0200fbccda52fd7b50e",
+      "staged_sha256": "fcb02f4d40b8a37501bc0a05d54c7c8cf4270deb91db3f590c2713b35e23b005",
+      "change": "comments only"
+    },
+    {
+      "path": "lean/proj/THC/PairProgramU.lean",
+      "source_path": "lean/THC/PairProgramU.lean",
+      "commit": "e1727d1",
+      "original_sha256": "35708140ada709d3b02963ef3518d4b50b9d94cc85cd98a13b66def34888b8eb",
+      "staged_sha256": "11fd0ade5d22bfe7ffa2d10a253604fe2e7aa3c1470ad32b8557db01992da5f2",
+      "change": "comments only"
+    },
+    {
+      "path": "lean/proj/THC/PairProgramW.lean",
+      "source_path": "lean/THC/PairProgramW.lean",
+      "commit": "e1727d1",
+      "original_sha256": "5830994b395545e67ff2fa7fabaeba541a8a0ec130854ead570caf6617d0da20",
+      "staged_sha256": "2e9ababaa35f0278f983730622480f92fc9cb9cd28abfc88965f6d82fb41f84d",
+      "change": "comments only"
+    },
+    {
+      "path": "lean/proj/THC/PairProgramX.lean",
+      "source_path": "lean/THC/PairProgramX.lean",
+      "commit": "e1727d1",
+      "original_sha256": "f0d27358c046ea0aecdc57cd687fe4da5202e016eaf3b26add9b2752160fc262",
+      "staged_sha256": "09cd60b8fecc16d518e4bb354b1a4e5855fa28c13d849f2b10eeecbb6a729597",
+      "change": "comments only"
+    },
+    {
+      "path": "lean/proj/THC/PairProgramY.lean",
+      "source_path": "lean/THC/PairProgramY.lean",
+      "commit": "e1727d1",
+      "original_sha256": "070aca5a0884f91bd833518b4aa3aab7a0b102272d20a8006d35bab765196799",
+      "staged_sha256": "18273c7dac33b2f2c01436920941363d6586605b2ec4b931d6bc238c856b4cb7",
+      "change": "comments only"
+    },
+    {
+      "path": "lean/proj/THC/PairProgramZ.lean",
+      "source_path": "lean/THC/PairProgramZ.lean",
+      "commit": "e1727d1",
+      "original_sha256": "7544c6ac79b831103855cbb46b5c578b68192970be65f81a2afaf56f398f6d7f",
+      "staged_sha256": "96b680a4ef1ccfd6f30545348092f231295cba93be07f2cebc6deeb50195845f",
+      "change": "comments only"
+    },
+    {
+      "path": "lean/proj/THC/PairSelR.lean",
+      "source_path": "lean/THC/PairSelR.lean",
+      "commit": "e1727d1",
+      "original_sha256": "e0efaffe63794b6fa2bf918646f56000c301715a37dcd4daf95256e656572911",
+      "staged_sha256": "e0efaffe63794b6fa2bf918646f56000c301715a37dcd4daf95256e656572911",
+      "change": "none"
+    },
+    {
+      "path": "lean/proj/THC/PartsCF.lean",
+      "source_path": "lean/THC/PartsCF.lean",
+      "commit": "e1727d1",
+      "original_sha256": "fbec3590e13db77ba0f12f1a56aa6df73f0f284ab29f84c6fd6678012a9a31f1",
+      "staged_sha256": "24c6189116be690d71022e36aa8f5f3e8433634b39329b24da61e19c57474b6f",
+      "change": "comments only"
+    },
+    {
+      "path": "lean/proj/THC/PartsCG.lean",
+      "source_path": "lean/THC/PartsCG.lean",
+      "commit": "e1727d1",
+      "original_sha256": "cdc1b199238c715cca27ac37d01a84dde39de1576173496e6655eff61b0ac2a0",
+      "staged_sha256": "1cb5b38204053ec45e20c18e42ca000a58e0ec5e869f473af0d8457fc232a101",
+      "change": "comments only"
+    },
+    {
+      "path": "lean/proj/THC/PauliRows.lean",
+      "source_path": "lean/THC/PauliRows.lean",
+      "commit": "e1727d1",
+      "original_sha256": "16726da0a5ab24cb0c380052f985617510725fba4f92011045b00acd2367df02",
+      "staged_sha256": "3f4cde1ec3f5396742d7b3aba1dfc4adc50aeb81c11e1eaa387db6991dfb3114",
+      "change": "comments only"
+    },
+    {
+      "path": "lean/proj/THC/PhaseLeaf.lean",
+      "source_path": "lean/THC/PhaseLeaf.lean",
+      "commit": "e1727d1",
+      "original_sha256": "c55bdd24c16515f8c6395fbb942c4aa02d35a496a40a6bbf96c02eddf712d610",
+      "staged_sha256": "e63197735c68f88de06be36a653c7e363c177a7c5aab0c75bc16e4f6f7550983",
+      "change": "comments only"
+    },
+    {
+      "path": "lean/proj/THC/PrepPhase.lean",
+      "source_path": "lean/THC/PrepPhase.lean",
+      "commit": "e1727d1",
+      "original_sha256": "2c18821bdc0ac62fdf0a25f18a6bf38f57e6bdb561b7307f4eaee47b2210e154",
+      "staged_sha256": "29e77858c46d86b33c7ab397958958d89e94adca175508ea4324d2bcdf73330b",
+      "change": "comments only"
+    },
+    {
+      "path": "lean/proj/THC/PrepPrune.lean",
+      "source_path": "lean/THC/PrepPrune.lean",
+      "commit": "e1727d1",
+      "original_sha256": "da1a7a623fda3d8be95cdef47084ea3127f4e3d196db575c2cf13be420e6c3e6",
+      "staged_sha256": "76a7cc0098971051b26def5aab45faad7153b206d918de5d6a344374f60b7081",
+      "change": "comments only"
+    },
+    {
+      "path": "lean/proj/THC/PrepPruneY.lean",
+      "source_path": "lean/THC/PrepPruneY.lean",
+      "commit": "e1727d1",
+      "original_sha256": "aa70673b984c847d106c00e35a6c018c6351e4a51736f2b8177b6ee062e8d9d4",
+      "staged_sha256": "4f7b3b66d4243409330f477b52aa44c309c0b37542bd24ed17775457b55731ec",
+      "change": "comments only"
+    },
+    {
+      "path": "lean/proj/THC/PrepRetain.lean",
+      "source_path": "lean/THC/PrepRetain.lean",
+      "commit": "e1727d1",
+      "original_sha256": "f0cba7d04f76463687fda930f141be0cc28c78f4500658e4d4b1d0edc986f088",
+      "staged_sha256": "dfd502ed71eafe3c27dc6500fa1e9e3219e3744381c2495ffe743d8a58b3a8ac",
+      "change": "comments only"
+    },
+    {
+      "path": "lean/proj/THC/PrunedLookup.lean",
+      "source_path": "lean/THC/PrunedLookup.lean",
+      "commit": "e1727d1",
+      "original_sha256": "ceddba9ff15f8dd46c48954ea27a67b0ab45658a75c040f0a1e0072e05082669",
+      "staged_sha256": "f7f81b8b361a203dfb0b98a1cdad4b292a29098231efa9594b5bdf5fcc81af26",
+      "change": "comments only"
+    },
+    {
+      "path": "lean/proj/THC/RegCascade.lean",
+      "source_path": "lean/THC/RegCascade.lean",
+      "commit": "e1727d1",
+      "original_sha256": "b4a3dc9ae780effb9882007e89a158fe496721e32070aee154687ca06347135d",
+      "staged_sha256": "6a8a2061018d4ebf74aa9ef516d900960d73ee96402eab78b43224965b43ae70",
+      "change": "comments only"
+    },
+    {
+      "path": "lean/proj/THC/RegKick.lean",
+      "source_path": "lean/THC/RegKick.lean",
+      "commit": "e1727d1",
+      "original_sha256": "fe19e050002b4b5752119501867b8fc1e6a98e24731944c2afe03fc0b5f07cb0",
+      "staged_sha256": "36d6951e1ae02fab8af912ef086d5ce202c6a90c44d61e1b629c88e6b6147d4e",
+      "change": "comments only"
+    },
+    {
+      "path": "lean/proj/THC/RegKickS.lean",
+      "source_path": "lean/THC/RegKickS.lean",
+      "commit": "e1727d1",
+      "original_sha256": "c5ed6762ee7f6db76e08a669331624ec60de9c08b9e9406b089932b5844f423f",
+      "staged_sha256": "26f5b5b81ad0351c5f0a62ebd08cd46a90bad4a37f61d6a3db4ed2a32a06ea37",
+      "change": "comments only"
+    },
+    {
+      "path": "lean/proj/THC/RegKickT.lean",
+      "source_path": "lean/THC/RegKickT.lean",
+      "commit": "e1727d1",
+      "original_sha256": "7cf029a64aecd4f21b72ccdd15bfb393fcfbde390c5997c9f2e7c5d76e5a9fda",
+      "staged_sha256": "01067ea0126f2289e6a0138982251699868c61d4f243c98f4d9db491b91684c6",
+      "change": "comments only"
+    },
+    {
+      "path": "lean/proj/THC/Reuse/JordanWignerOrbitalAlgebra.lean",
+      "source_path": "lean/THC/Reuse/JordanWignerOrbitalAlgebra.lean",
+      "commit": "e1727d1",
+      "original_sha256": "61410182c58bef500c9777ca5b0afc8c4fcf58b3cadcb733f5ac49c5dbd8d5dd",
+      "staged_sha256": "61410182c58bef500c9777ca5b0afc8c4fcf58b3cadcb733f5ac49c5dbd8d5dd",
+      "change": "none"
+    },
+    {
+      "path": "lean/proj/THC/Reuse/SpinSegregationGivens.lean",
+      "source_path": "lean/THC/Reuse/SpinSegregationGivens.lean",
+      "commit": "e1727d1",
+      "original_sha256": "1b2cce42f5e69d075b529e66af8b1800ba630eddbb01ffedef7c1c0432eaa4c5",
+      "staged_sha256": "1b2cce42f5e69d075b529e66af8b1800ba630eddbb01ffedef7c1c0432eaa4c5",
+      "change": "none"
+    },
+    {
+      "path": "lean/proj/THC/Rounding.lean",
+      "source_path": "lean/THC/Rounding.lean",
+      "commit": "e1727d1",
+      "original_sha256": "ef1443859b0eaee458678a481bddccb2af7c3d8ed32161e3d28acb88c5d6f347",
+      "staged_sha256": "d3b6ef5932ab1a3a22ac92cf2fa029a10118eacc0e17d8f2da9bc9132f65bd8f",
+      "change": "comments only"
+    },
+    {
+      "path": "lean/proj/THC/RowProgram.lean",
+      "source_path": "lean/THC/RowProgram.lean",
+      "commit": "e1727d1",
+      "original_sha256": "1455e7ba47ef0de099b9ee29d144afec6118efc02839f765039320fde79cfd7e",
+      "staged_sha256": "0f1f356b2f40c6f952944c526deed1804c7c27f7f9e5c92364800b1406cb2d6c",
+      "change": "comments only"
+    },
+    {
+      "path": "lean/proj/THC/SelectH.lean",
+      "source_path": "lean/THC/SelectH.lean",
+      "commit": "e1727d1",
+      "original_sha256": "af291d9a372fe994a525966729747152a590c9ed6c3c3fcd4940dba4f3ce0d68",
+      "staged_sha256": "6d17680ebb650b2659ce98099907c7bd6aa463a1a10cb46e4739042841cec4e2",
+      "change": "comments only"
+    },
+    {
+      "path": "lean/proj/THC/SelectL.lean",
+      "source_path": "lean/THC/SelectL.lean",
+      "commit": "e1727d1",
+      "original_sha256": "6187b0960e1f4b4419aad2d1a838b07448897a6bc97ea24ce0b3d1ad11fb9958",
+      "staged_sha256": "ed70013525d6e4ffd9f2203659d6af10013a376af18c24ceafafaf78adfee5d2",
+      "change": "comments only"
+    },
+    {
+      "path": "lean/proj/THC/SelectP.lean",
+      "source_path": "lean/THC/SelectP.lean",
+      "commit": "e1727d1",
+      "original_sha256": "262fb34f542571d64c75fccf0c1fdce5f22b01a6d93639d8c7100d426c317e95",
+      "staged_sha256": "dc2fce9f146c5cc20f698b3ef631af11577504c2cd6fa9be12344be06f3604fb",
+      "change": "comments only"
+    },
+    {
+      "path": "lean/proj/THC/SelectQ.lean",
+      "source_path": "lean/THC/SelectQ.lean",
+      "commit": "e1727d1",
+      "original_sha256": "92464e3757804db5a7524c70764d096887e74ef46efc984b157ff4ad5494a96b",
+      "staged_sha256": "92464e3757804db5a7524c70764d096887e74ef46efc984b157ff4ad5494a96b",
+      "change": "none"
+    },
+    {
+      "path": "lean/proj/THC/SelectR.lean",
+      "source_path": "lean/THC/SelectR.lean",
+      "commit": "e1727d1",
+      "original_sha256": "6853f475af430e0b8d4dfaa38be58c0201c654234e2f3643c8195daa77142072",
+      "staged_sha256": "6853f475af430e0b8d4dfaa38be58c0201c654234e2f3643c8195daa77142072",
+      "change": "none"
+    },
+    {
+      "path": "lean/proj/THC/SelectRows.lean",
+      "source_path": "lean/THC/SelectRows.lean",
+      "commit": "e1727d1",
+      "original_sha256": "e5a6c8a2005358814c46e97750b5a8bb6d37e5145ffb9ab5baf0ebcb50b10088",
+      "staged_sha256": "e678ba37f3a8707bc55aa0deb186dcf8c4c95beac19080b018de2d277154049f",
+      "change": "comments only"
+    },
+    {
+      "path": "lean/proj/THC/SelectT.lean",
+      "source_path": "lean/THC/SelectT.lean",
+      "commit": "e1727d1",
+      "original_sha256": "7efa3aa99d2937d75832a6a52af220686df62e770d8b91121902ddd0858fc54a",
+      "staged_sha256": "e1099fa2c527fb9f7c5155a36214b4f08fc536cd8d7863d8cdb953339d509f45",
+      "change": "comments only"
+    },
+    {
+      "path": "lean/proj/THC/SelectU.lean",
+      "source_path": "lean/THC/SelectU.lean",
+      "commit": "e1727d1",
+      "original_sha256": "5692b15bcef814f998d0823c77de4556b56fe3df21cdc59b5dd512f92be8cb1e",
+      "staged_sha256": "4f29b96e3139626fd8be5e70bd3792b933ea18af30f4841a29556c8481a9d3af",
+      "change": "comments only"
+    },
+    {
+      "path": "lean/proj/THC/SpinBlock.lean",
+      "source_path": "lean/THC/SpinBlock.lean",
+      "commit": "e1727d1",
+      "original_sha256": "ddbb2286dee693cbbdec87506797a8821213fbac6d14a122025f09a341ce0184",
+      "staged_sha256": "35b8f550cbc41c79d74530a948fcc6605b308d361fe6ac258776a77075fd7f2a",
+      "change": "comments only"
+    },
+    {
+      "path": "lean/proj/THC/TwoBodyAlgebra.lean",
+      "source_path": "lean/THC/TwoBodyAlgebra.lean",
+      "commit": "e1727d1",
+      "original_sha256": "d80468fc1b3c5cdb6a9ac219804b8b730eba7fc941ab3df5439b3ec95e3709f0",
+      "staged_sha256": "1175604244016c30037b1cc7eca70ef8aa07e8f3cd2875d2677f47d8860338e9",
+      "change": "comments only"
+    },
+    {
+      "path": "lean/proj/THC/UnaryLookup.lean",
+      "source_path": "lean/THC/UnaryLookup.lean",
+      "commit": "e1727d1",
+      "original_sha256": "8692c2dbcae80f92ce3043346460c27d3b00e74a52f70901abede66c44bee7fc",
+      "staged_sha256": "8dd61b10850438815fb6ad39897899d8eef812316ce8f7d9dde72ee80eef230d",
+      "change": "comments only"
+    },
+    {
+      "path": "lean/proj/THC/WeightsC.lean",
+      "source_path": "lean/THC/WeightsC.lean",
+      "commit": "e1727d1",
+      "original_sha256": "9386853b401550bfec4f881e0afc751cc3688acb561ccf1399246e2af84a76cb",
+      "staged_sha256": "f1daa2186d956684530695a5b850cde23494ad6cb24b356e99c3418f4c321f98",
+      "change": "comments only"
+    },
+    {
+      "path": "lean/proj/THC/WeightsM0.lean",
+      "source_path": "lean/THC/WeightsM0.lean",
+      "commit": "e1727d1",
+      "original_sha256": "5d17591c9588e31c4cc35cd9ed33ff9746078b02aea5b6f4be61d33b66e9d890",
+      "staged_sha256": "7d37559b54b3a4be146bc8bc13582b6d2d360856f76963698e8230c9fc650967",
+      "change": "comments only"
+    },
+    {
+      "path": "lean/frozen/SpectrumAmp_frozen.lean",
+      "source_path": "notes/frozen_p6/SpectrumAmp_frozen.lean",
+      "commit": "2fee8d8",
+      "original_sha256": "25a69ef9421bdfdad29829f768e64e72133b5a1c4e9468ac0e6c19180376421a",
+      "staged_sha256": "cd6dc8501c4532fa4be9766876c8f4441ad4b5cacf9b1731fb40bfbc832384cf",
+      "change": "comments only"
+    },
+    {
+      "path": "lean/proj/lean-toolchain",
+      "source_path": "lean/lean-toolchain",
+      "commit": "e1727d1",
+      "original_sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+      "staged_sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+      "change": "none"
+    },
+    {
+      "path": "lean/proj/comparator/SpectrumAmp.json",
+      "source_path": "lean/comparator/SpectrumAmp.json",
+      "commit": "e1727d1",
+      "original_sha256": "4dddbddc0ce47a1a4f0768b991a972eaa3cd94f5f71ae30f0e5bfd35ec740493",
+      "staged_sha256": "4dddbddc0ce47a1a4f0768b991a972eaa3cd94f5f71ae30f0e5bfd35ec740493",
+      "change": "none"
+    },
+    {
+      "path": "lean/proj/lakefile.toml",
+      "source_path": "lean/lakefile.toml",
+      "commit": "e1727d1",
+      "original_sha256": "0edfb5f9cb35f8c53ace73894d8453c1b89232dbf39f7dc0d79de3ab135f4a2b",
+      "staged_sha256": "79d2469b8d448f2a98c039251c4a9a56e5b75923605304f37804726a20850808",
+      "change": "relative dependency path; comments removed"
+    },
+    {
+      "path": "lean/proj/lake-manifest.json",
+      "source_path": "lean/lake-manifest.json",
+      "commit": "e1727d1",
+      "original_sha256": "45f1b191f2d3077ea7e11e6c878d5f7e6e4fb7af054d02b4b0b5030f68f4ad34",
+      "staged_sha256": "51eebe4a8488c9102718adc1a12eb41b16a20abb4cb4fa234432d65451dd16eb",
+      "change": "relative dependency path; comments removed"
+    }
+  ]
+}

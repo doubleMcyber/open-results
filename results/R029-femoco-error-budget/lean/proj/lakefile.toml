@@ -1,0 +1,25 @@
+name = "qc14thc"
+defaultTargets = ["THC"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "formal-quantum-computation"
+path = "../disc"
+
+[[lean_lib]]
+name = "QuantumSpecs"
+globs = ["QuantumSpecs.+"]
+[lean_lib.leanOptions]
+warn.sorry = false
+
+[[lean_lib]]
+name = "QuantumSolutions"
+globs = ["QuantumSolutions.+"]
+
+[[lean_lib]]
+name = "THC"
+globs = ["THC.+"]

@@ -1,0 +1,13 @@
+source,variant,signed_error_mHa,D1_margin_at_1.2_mHa_before_curvature
+li_h.json,K_plain,0.137865408,0.003059542
+li_h.json,K_normal,0.852541695,-0.711616745
+li_tight.json,K_plain,0.137874758,0.003050193
+li_tight.json,K_normal,0.852604954,-0.711680004
+li_walk.json,K_walk,0.110410008,0.030514943
+li_walk_tight.json,K_walk,0.110419294,0.030505656
+li_walk_1e.json,K_walk,0.109689914,0.031235037
+reiher_h.json,K_plain,-0.013762113,0.127162838
+reiher_h.json,K_normal,-0.721679314,-0.580754363
+reiher_tight.json,K_plain,-0.013475008,0.127449943
+reiher_tight.json,K_normal,-0.721384343,-0.580459393
+reiher_walk.json,K_walk,-0.493958266,-0.353033316

@@ -1,0 +1,9 @@
+D1 residual at sigma_PEA = 1.2 mHa: 0.140924950525 mHa
+Li: sigma 1 mHa; calls 68572; cost 13129; total 900281788; curvature 0.000047156892 mHa
+Li: sigma 1.2 mHa; calls 57143; cost 13129; total 750230447; curvature 0.000067905925 mHa
+Reiher Table IV fit: sigma 1 mHa; calls 33564; cost 9143; total 306875652; curvature 0.000063894275 mHa
+Reiher Table IV fit: sigma 1.2 mHa; calls 27970; cost 9143; total 255729710; curvature 0.000092007755 mHa
+Li baseline/result = 1.200006999983; result/baseline = 0.833328472263
+Li Toffolis saved = 150051341; percent saved = 16.667152774
+Reiher optimistic cap before curvature = 0.731046043183 mHa; calls 45913; total 419782559
+Scalar checks PASS. These calculations do not validate empirical errors or physical premises.

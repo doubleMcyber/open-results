@@ -1,0 +1,23 @@
+The Lean sources in this directory are licensed under the Apache License, Version 2.0,
+provided in LICENSE. They are not covered by the repository's MIT licence.
+
+Parts derive from Google DeepMind's formal-quantum-computation:
+https://github.com/google-deepmind/formal-quantum-computation
+branch discoveries, commit a88de8ff65d78af564b2373088ca369dc95f6547,
+Copyright 2026 Google LLC, Apache License 2.0.
+
+- proj/THC/Reuse/JordanWignerOrbitalAlgebra.lean and
+  proj/THC/Reuse/SpinSegregationGivens.lean reuse P450 algebra.
+- proj/QuantumSolutions/Lookup/TableLookup.lean and
+  proj/QuantumSolutions/BlockEncoding/PreparePauliLCU.lean identify their adapted
+  DeepMind source modules in their headers.
+- proj/THC/PrunedLookup.lean adapts the lookup register-state induction;
+  proj/THC/JWPauli.lean reuses Jordan-Wigner algebra.
+
+Existing Google LLC notices and source references are retained. Project-author names
+and private source locations in comments have been anonymized for this publication
+bundle. These are comment changes only. Original and staged hashes are in SOURCES.json.
+The Lake files use a relative dependency path instead of a machine-specific location.
+
+The external DeepMind package and Mathlib are not bundled. Fetch the pinned dependency
+only on a machine intended for building, following ../VERIFY.md.

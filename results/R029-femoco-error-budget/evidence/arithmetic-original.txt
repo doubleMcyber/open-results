@@ -1,0 +1,31 @@
+
+FeMoco76, Lambda=179.72964, g=5.382034968, lambda_eff=43.653821300 Ha, cost=13129
+sigma 1.0, calls 68572, total 900281788, curvature 0.00004716 mHa
+sigma 1.2, calls 57143, total 750230447, curvature 0.00006791 mHa
+source             signed error     margin(1.0)    margin(1.2)   max sigma (all mHa)
+threshold           0.30000000     0.00042315    -0.15907505   1.00054985
+Low Table V         0.13620000     0.16422315     0.00472495   1.20574062
+CSV                 0.13617483     0.16424832     0.00475012   1.20577118
+pickle              0.13425985     0.16616330     0.00666510   1.20809527
+plain               0.13786541     0.16255774     0.00305954   1.20371822
+plain tight         0.13787476     0.16254839     0.00305019   1.20370687
+normal              0.85254170    -0.55211855    -0.71161674   infeasible
+normal tight        0.85260495    -0.55218181    -0.71168000   infeasible
+
+FeMoco54, Lambda=58.344006, g=4.05352563, lambda_eff=21.367423273 Ha, cost=9143
+sigma 1.0, calls 33564, total 306875652, curvature 0.00006389 mHa
+sigma 1.2, calls 27970, total 255729710, curvature 0.00009201 mHa
+source             signed error     margin(1.0)    margin(1.2)   max sigma (all mHa)
+threshold           0.30000000     0.00042315    -0.15907505   1.00054985
+Low Table V         0.12540000     0.17502315     0.01552495   1.21882942
+CSV                 0.12543200     0.17499114     0.01549295   1.21879070
+pickle             -0.01359998     0.28682317     0.12732497   1.35194860
+plain              -0.01376211     0.28666103     0.12716284   1.35175835
+plain tight        -0.01347501     0.28694814     0.12744994   1.35209524
+normal             -0.72167931    -0.42125617    -0.58075436   0.28731033
+normal tight       -0.72138434    -0.42096120    -0.58045939   0.28821081
+walk               -0.49425216    -0.19382901    -0.35332721   0.73060132
+walk tight         -0.49395827    -0.19353512    -0.35303332   0.73104604
+Best possible at fixed CSV gap, per-call cost, and 0.830 mHa truncation: 45913 calls, 419782559 Toffolis (before curvature).
+
+Reiher B, D2: 24066 * 11870 = 285663420

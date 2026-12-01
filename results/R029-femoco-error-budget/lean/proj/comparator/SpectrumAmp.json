@@ -1,0 +1,17 @@
+{
+  "challenge_module": "THC.Challenge.SpectrumAmp",
+  "solution_module": "THC.Core.SpectrumAmp",
+  "theorem_names": [
+    "QC14.CoreSA.sa_walk_sq_eigen",
+    "QC14.CoreSA.sa_energy_error",
+    "QC14.CoreSA.sa_energy_budget",
+    "QC14.CoreSA.li_calls_baseline",
+    "QC14.CoreSA.reiher_calls_baseline",
+    "QC14.CoreSA.li_calls_below",
+    "QC14.CoreSA.reiher_calls_below",
+    "QC14.CoreSA.second_order_small"
+  ],
+  "definition_names": ["QC14.CoreSA.lamEff", "QC14.CoreSA.saCalls"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "allow_disproofs": false
+}
